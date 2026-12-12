@@ -180,7 +180,7 @@ export default function BranchModals({
 
                 {/* 24-Hour Coupon Generator & Custom Validity Engine */}
                 <div className="p-4 rounded-2xl bg-[#FAF7F4] border border-[#EAE3DC] space-y-3">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <Ticket className="w-4 h-4 text-[#143F26]" />
                       <span className="font-extrabold text-xs text-[#1E1815]">
@@ -198,7 +198,7 @@ export default function BranchModals({
                       Coupon Code
                     </label>
                     <div className="flex items-center gap-2">
-                      <div className="relative flex-1">
+                      <div className="relative flex-1 min-w-0">
                         <input
                           type="text"
                           placeholder="e.g. 1015-7K9A"
@@ -224,7 +224,7 @@ export default function BranchModals({
 
                   {/* Expiry Date & Time Configuration */}
                   <div className="space-y-2 pt-1">
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-wrap items-center justify-between gap-1">
                       <label className="text-[11px] font-bold text-[#7A6E67] uppercase flex items-center gap-1">
                         <Clock className="w-3.5 h-3.5 text-[#C68A1E]" />
                         <span>Coupon Expiration Time (Admin Configurable)</span>
@@ -342,7 +342,7 @@ export default function BranchModals({
                   />
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-xs font-bold text-[#7A6E67] uppercase mb-1">Phone</label>
                     <input
@@ -382,7 +382,7 @@ export default function BranchModals({
               </div>
 
               {/* Fixed Footer */}
-              <div className="px-6 py-4 border-t border-[#EAE3DC] bg-[#FAF7F4] flex items-center justify-end gap-2 shrink-0">
+              <div className="px-4 sm:px-6 py-4 border-t border-[#EAE3DC] bg-[#FAF7F4] flex flex-wrap items-center justify-end gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={() => setShowCreateBranchModal(false)}
@@ -504,7 +504,7 @@ export default function BranchModals({
 
                 {/* 24-Hour Coupon Generator & Custom Validity Engine in Edit */}
                 <div className="p-4 rounded-2xl bg-[#FAF7F4] border border-[#EAE3DC] space-y-3">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <Ticket className="w-4 h-4 text-[#143F26]" />
                       <span className="font-extrabold text-xs text-[#1E1815]">
@@ -522,7 +522,7 @@ export default function BranchModals({
                       Coupon Code
                     </label>
                     <div className="flex items-center gap-2">
-                      <div className="relative flex-1">
+                      <div className="relative flex-1 min-w-0">
                         <input
                           type="text"
                           placeholder="e.g. 1015-7K9A"
@@ -548,7 +548,7 @@ export default function BranchModals({
 
                   {/* Expiry Date & Time Configuration */}
                   <div className="space-y-2 pt-1">
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-wrap items-center justify-between gap-1">
                       <label className="text-[11px] font-bold text-[#7A6E67] uppercase flex items-center gap-1">
                         <Clock className="w-3.5 h-3.5 text-[#C68A1E]" />
                         <span>Coupon Expiration Time (Admin Configurable)</span>
@@ -665,7 +665,7 @@ export default function BranchModals({
                   />
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-xs font-bold text-[#7A6E67] uppercase mb-1">Phone</label>
                     <input
@@ -703,7 +703,7 @@ export default function BranchModals({
               </div>
 
               {/* Fixed Footer */}
-              <div className="px-6 py-4 border-t border-[#EAE3DC] bg-[#FAF7F4] flex items-center justify-end gap-2 shrink-0">
+              <div className="px-4 sm:px-6 py-4 border-t border-[#EAE3DC] bg-[#FAF7F4] flex flex-wrap items-center justify-end gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={() => setShowEditBranchModal(false)}
@@ -729,7 +729,7 @@ export default function BranchModals({
       {/* ============================================================== */}
       {showDeleteBranchModal && branchToDelete && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white border border-[#EAE3DC] rounded-3xl p-6 sm:p-7 max-w-md w-full shadow-2xl">
+          <div className="bg-white border border-[#EAE3DC] rounded-3xl p-5 sm:p-7 max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl">
             <div className="w-12 h-12 rounded-2xl bg-[#143F26]/10 text-[#143F26] flex items-center justify-center mb-4">
               <AlertTriangle className="w-6 h-6" />
             </div>
@@ -743,7 +743,7 @@ export default function BranchModals({
               If this branch has historical customer visits or revenue records, it will be safely deactivated to protect audit history.
             </p>
 
-            <div className="pt-3 border-t border-[#EAE3DC] flex items-center justify-end gap-2">
+            <div className="pt-3 border-t border-[#EAE3DC] flex flex-wrap items-center justify-end gap-2">
               <button
                 type="button"
                 onClick={() => {
@@ -772,7 +772,7 @@ export default function BranchModals({
       {/* ============================================================== */}
       {showComingSoonModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white border border-[#EAE3DC] rounded-3xl p-6 sm:p-7 max-w-md w-full shadow-2xl relative overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+          <div className="bg-white border border-[#EAE3DC] rounded-3xl p-5 sm:p-7 max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl relative animate-in fade-in zoom-in-95 duration-200">
             {/* Top decorative gradient bar */}
             <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0E331E] via-[#D4AF37] to-[#0E331E]" />
 

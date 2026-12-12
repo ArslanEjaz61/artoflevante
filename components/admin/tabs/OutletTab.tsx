@@ -596,7 +596,7 @@ export default function OutletTab({
                   </div>
 
                   <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                    <div className="flex items-center gap-2 bg-[#FAF7F4] border border-[#EAE3DC] p-2 rounded-2xl">
+                    <div className="flex items-center gap-2 bg-[#FAF7F4] border border-[#EAE3DC] p-2 rounded-2xl min-w-0 w-full sm:w-auto">
                       <Building2 className="w-4 h-4 text-[#0E331E] shrink-0 ml-1" />
                       <span className="text-xs font-bold text-[#7A6E67] uppercase shrink-0">Till Outlet:</span>
                       <select
@@ -606,7 +606,7 @@ export default function OutletTab({
                           setOutletCustomer(null);
                           setOutletSuccessReceipt(null);
                         }}
-                        className="bg-transparent text-xs font-bold text-[#1E1815] focus:outline-none cursor-pointer pr-2"
+                        className="bg-transparent text-xs font-bold text-[#1E1815] focus:outline-none cursor-pointer pr-2 min-w-0 flex-1 w-full truncate"
                       >
                         {allBranches.map((b: any) => (
                           <option key={b.id} value={b.id}>
@@ -712,45 +712,48 @@ export default function OutletTab({
                           Mobile number
                         </label>
 
-                        <div className="flex gap-2.5 items-center">
-                          <CountryCodePicker
-                            value={outletCountryCode}
-                            onChange={(val) => {
-                              setOutletCountryCode(val);
-                              if (outletSearchErr) setOutletSearchErr("");
-                            }}
-                            disabled={outletSearchBusy}
-                          />
+                        <div className="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center">
+                          <div className="flex gap-2 items-center flex-1 min-w-0">
+                            <CountryCodePicker
+                              value={outletCountryCode}
+                              onChange={(val) => {
+                                setOutletCountryCode(val);
+                                if (outletSearchErr) setOutletSearchErr("");
+                              }}
+                              disabled={outletSearchBusy}
+                            />
 
-                          <input
-                            id="admin-pos-phone"
-                            type="tel"
-                            placeholder={adminCountry.placeholder || `Enter ${adminCountry.max}-digit number`}
-                            value={outletMobileInput}
-                            maxLength={adminCountry.max}
-                            onChange={(e) => {
-                              let raw = e.target.value.replace(/\D/g, "");
-                              if (raw.startsWith("00")) raw = raw.slice(2);
-                              if (raw.startsWith(outletCountryCode) && raw.length > adminCountry.max) {
-                                raw = raw.slice(outletCountryCode.length);
-                              }
-                              if (raw.startsWith("0")) raw = raw.replace(/^0+/, "");
-                              setOutletMobileInput(raw.slice(0, adminCountry.max));
-                              if (!raw) {
-                                setOutletSearchErr("");
-                                setOutletNotFoundTarget(null);
-                              }
-                            }}
-                            autoFocus
-                            required
-                            className="flex-1 min-w-0 px-4 h-11 bg-white border border-[#EAE3DC] rounded-xl text-base font-bold text-[#1E1815] placeholder:text-[#B5AAA2] focus:outline-none focus:border-[#0E331E] shadow-2xs"
-                          />
+                            <input
+                              id="admin-pos-phone"
+                              type="tel"
+                              inputMode="numeric"
+                              placeholder={adminCountry.placeholder || `Enter ${adminCountry.max}-digit number`}
+                              value={outletMobileInput}
+                              maxLength={adminCountry.max}
+                              onChange={(e) => {
+                                let raw = e.target.value.replace(/\D/g, "");
+                                if (raw.startsWith("00")) raw = raw.slice(2);
+                                if (raw.startsWith(outletCountryCode) && raw.length > adminCountry.max) {
+                                  raw = raw.slice(outletCountryCode.length);
+                                }
+                                if (raw.startsWith("0")) raw = raw.replace(/^0+/, "");
+                                setOutletMobileInput(raw.slice(0, adminCountry.max));
+                                if (!raw) {
+                                  setOutletSearchErr("");
+                                  setOutletNotFoundTarget(null);
+                                }
+                              }}
+                              autoFocus
+                              required
+                              className="flex-1 min-w-0 w-full px-3.5 sm:px-4 h-11 bg-white border border-[#EAE3DC] rounded-xl text-base font-bold text-[#1E1815] placeholder:text-[#B5AAA2] focus:outline-none focus:border-[#0E331E] shadow-2xs"
+                            />
+                          </div>
 
                           <button
                             type="submit"
                             disabled={!isAdminMobileValid || outletSearchBusy}
                             title={!isAdminMobileValid ? `Please enter complete ${adminCountry.max}-digit number` : "Open Customer Profile"}
-                            className="py-3 px-6 h-11 rounded-xl bg-[#092015] hover:bg-[#092015] text-white font-black text-xs uppercase tracking-wider shadow-md transition-all active:scale-[0.98] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shrink-0 flex items-center justify-center gap-2"
+                            className="w-full sm:w-auto py-3 px-6 h-11 rounded-xl bg-[#092015] hover:bg-[#092015] text-white font-black text-xs uppercase tracking-wider shadow-md transition-all active:scale-[0.98] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shrink-0 flex items-center justify-center gap-2"
                           >
                             {outletSearchBusy ? (
                               <>
@@ -1040,7 +1043,7 @@ export default function OutletTab({
                                     value={outletInvoiceNumber}
                                     onChange={(e) => setOutletInvoiceNumber(e.target.value.replace(/[^0-9a-zA-Z-]/g, '').toUpperCase())}
                                     required
-                                    className="flex-1 px-3.5 sm:px-4 py-2.5 sm:py-3.5 bg-transparent font-mono text-sm font-bold text-[#1E1815] placeholder:text-[#B5AAA2] focus:outline-none"
+                                    className="flex-1 min-w-0 w-full px-3.5 sm:px-4 py-2.5 sm:py-3.5 bg-transparent font-mono text-sm font-bold text-[#1E1815] placeholder:text-[#B5AAA2] focus:outline-none"
                                   />
                                 </div>
                                 <p className="text-[10px] text-[#7A6E67] font-mono mt-1">
@@ -1337,7 +1340,7 @@ export default function OutletTab({
                                       value={outletInvoiceNumber}
                                       onChange={(e) => setOutletInvoiceNumber(e.target.value.replace(/[^0-9a-zA-Z-]/g, '').toUpperCase())}
                                       required
-                                      className="flex-1 px-3.5 sm:px-4 py-2.5 sm:py-3 bg-transparent font-mono text-sm font-bold text-[#1E1815] placeholder:text-[#B5AAA2] focus:outline-none"
+                                      className="flex-1 min-w-0 w-full px-3.5 sm:px-4 py-2.5 sm:py-3 bg-transparent font-mono text-sm font-bold text-[#1E1815] placeholder:text-[#B5AAA2] focus:outline-none"
                                     />
                                   </div>
                                   <p className="text-[10px] text-[#7A6E67] font-mono mt-1">
@@ -1679,7 +1682,7 @@ export default function OutletTab({
               {/* Admin Outlet Receipt Details Modal */}
               {adminSelectedReceipt && (
                 <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200">
-                  <div className="w-full max-w-sm bg-white rounded-3xl p-6 border border-emerald-200 shadow-2xl text-center space-y-4 animate-in zoom-in-95 duration-200 relative">
+                  <div className="w-full max-w-sm bg-white rounded-3xl p-5 sm:p-6 border border-emerald-200 shadow-2xl text-center space-y-4 animate-in zoom-in-95 duration-200 relative max-h-[90vh] overflow-y-auto">
                     {/* Close Button */}
                     <button
                       onClick={() => setAdminSelectedReceipt(null)}
@@ -1878,7 +1881,7 @@ export default function OutletTab({
                                   setAdminRewardModalErr("");
                                 }}
                                 placeholder="88280"
-                                className="flex-1 px-3.5 py-2.5 bg-transparent text-xs font-mono font-bold text-[#1E1815] focus:outline-none placeholder:text-[#BDB0A4]"
+                                className="flex-1 min-w-0 w-full px-3.5 py-2.5 bg-transparent text-xs font-mono font-bold text-[#1E1815] focus:outline-none placeholder:text-[#BDB0A4]"
                               />
                             </div>
                           </div>
@@ -1957,7 +1960,7 @@ export default function OutletTab({
                                   setAdminRewardModalErr("");
                                 }}
                                 placeholder="88280 (optional)"
-                                className="flex-1 px-3.5 py-2.5 bg-transparent text-xs font-mono font-bold text-[#1E1815] focus:outline-none placeholder:text-[#BDB0A4]"
+                                className="flex-1 min-w-0 w-full px-3.5 py-2.5 bg-transparent text-xs font-mono font-bold text-[#1E1815] focus:outline-none placeholder:text-[#BDB0A4]"
                               />
                             </div>
                             <p className="text-[10px] text-[#7A6E67] font-mono mt-1">
@@ -1976,7 +1979,7 @@ export default function OutletTab({
                       )}
 
                       {/* Action Buttons */}
-                      <div className="flex gap-2.5 sm:gap-3 pt-1">
+                      <div className="flex flex-col-reverse sm:flex-row gap-2.5 sm:gap-3 pt-1">
                         <button
                           type="button"
                           disabled={isBusy}

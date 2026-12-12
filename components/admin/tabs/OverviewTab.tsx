@@ -154,7 +154,7 @@ export default function OverviewTab({
                     <select
                       value={overviewBranchFilter}
                       onChange={(e) => setOverviewBranchFilter(e.target.value)}
-                      className="w-full sm:w-auto px-3 py-1.5 text-xs bg-[#FAF7F4] border border-[#EAE3DC] rounded-xl text-[#1E1815] font-bold focus:outline-none focus:border-[#143F26]"
+                      className="w-full sm:w-auto min-w-0 flex-1 sm:flex-initial px-3 py-1.5 text-xs bg-[#FAF7F4] border border-[#EAE3DC] rounded-xl text-[#1E1815] font-bold focus:outline-none focus:border-[#143F26]"
                     >
                       <option value="all">All Branches (All UAE Outlets)</option>
                       {allBranches.map((b: any) => (
@@ -486,7 +486,7 @@ export default function OverviewTab({
               <div className="bg-white border border-[#EAE3DC] rounded-3xl p-4 sm:p-6 shadow-sm space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <h2 className="font-extrabold text-base text-[#1E1815] flex items-center gap-2">
                         <Repeat className="w-4 h-4 text-[#143F26]" />
                         Returning Members Directory
@@ -655,7 +655,7 @@ export default function OverviewTab({
                           {b.name}
                         </div>
 
-                        <div className="flex items-center justify-between mt-2 pt-2 border-t border-black/5 dark:border-white/10 text-[11px]">
+                        <div className="flex flex-wrap items-center justify-between gap-1 mt-2 pt-2 border-t border-black/5 dark:border-white/10 text-[11px]">
                           <span className={isSelected ? "text-white/80" : "text-[#7A6E67]"}>
                             {b.city || "Dubai"} • #{b.code || b.id}
                           </span>

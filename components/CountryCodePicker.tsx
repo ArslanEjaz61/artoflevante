@@ -92,7 +92,7 @@ export function CountryCodePicker({
 
       {/* Dropdown Menu Popup */}
       {isOpen && (
-        <div className="absolute left-0 top-full mt-2 w-72 sm:w-88 bg-white border border-[#EAE3DC] rounded-2xl shadow-2xl z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+        <div className="absolute left-0 top-full mt-2 w-72 sm:w-88 max-w-[calc(100vw-2.5rem)] bg-white border border-[#EAE3DC] rounded-2xl shadow-2xl z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-150">
           {/* Search Header */}
           <div className="p-2.5 border-b border-[#F0EBE6] bg-[#FAF7F4]">
             <div className="relative">

@@ -71,7 +71,7 @@ export default function RewardModals({
       {/* ============================================================== */}
       {showVisitRewardModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white border border-[#EAE3DC] rounded-3xl p-6 sm:p-7 max-w-lg w-full shadow-2xl">
+          <div className="bg-white border border-[#EAE3DC] rounded-3xl p-5 sm:p-7 max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl">
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-extrabold text-lg text-[#1E1815] flex items-center gap-2">
                 <Gift className="w-5 h-5 text-[#143F26]" />
@@ -86,7 +86,7 @@ export default function RewardModals({
             </div>
 
             <form onSubmit={handleSaveVisitReward} className="space-y-4">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-bold text-[#7A6E67] uppercase mb-1">
                     Visit Milestone Threshold *
@@ -100,7 +100,7 @@ export default function RewardModals({
                       value={visitRewardForm.threshold}
                       onChange={(e) => setVisitRewardForm({ ...visitRewardForm, threshold: e.target.value })}
                       placeholder="e.g. 5, 10, 20"
-                      className="w-full px-3 py-2 text-xs bg-[#FAF7F4] border border-[#EAE3DC] rounded-xl font-bold text-[#1E1815] focus:outline-none focus:border-[#143F26]"
+                      className="w-full pl-3 pr-12 py-2 text-xs bg-[#FAF7F4] border border-[#EAE3DC] rounded-xl font-bold text-[#1E1815] focus:outline-none focus:border-[#143F26]"
                     />
                     <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-[#8C7F78]">
                       Visits
@@ -121,7 +121,7 @@ export default function RewardModals({
                       value={visitRewardForm.validDays}
                       onChange={(e) => setVisitRewardForm({ ...visitRewardForm, validDays: e.target.value })}
                       placeholder="e.g. 30"
-                      className="w-full px-3 py-2 text-xs bg-[#FAF7F4] border border-[#EAE3DC] rounded-xl font-bold text-[#1E1815] focus:outline-none focus:border-[#143F26]"
+                      className="w-full pl-3 pr-12 py-2 text-xs bg-[#FAF7F4] border border-[#EAE3DC] rounded-xl font-bold text-[#1E1815] focus:outline-none focus:border-[#143F26]"
                     />
                     <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-[#8C7F78]">
                       Days
@@ -210,7 +210,7 @@ export default function RewardModals({
       {/* ============================================================== */}
       {showDeleteVisitRewardModal && visitRewardToDelete && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white border border-[#EAE3DC] rounded-3xl p-6 sm:p-7 max-w-md w-full shadow-2xl">
+          <div className="bg-white border border-[#EAE3DC] rounded-3xl p-5 sm:p-7 max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl">
             <div className="w-12 h-12 rounded-2xl bg-[#143F26]/10 text-[#143F26] flex items-center justify-center mb-4">
               <AlertTriangle className="w-6 h-6" />
             </div>
@@ -251,7 +251,7 @@ export default function RewardModals({
       {/* ============================================================== */}
       {showBirthdayRewardModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white border border-[#EAE3DC] rounded-3xl p-6 sm:p-7 max-w-lg w-full shadow-2xl">
+          <div className="bg-white border border-[#EAE3DC] rounded-3xl p-5 sm:p-7 max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl">
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-extrabold text-lg text-[#1E1815] flex items-center gap-2">
                 <Cake className="w-5 h-5 text-[#EC4899]" />
@@ -266,7 +266,7 @@ export default function RewardModals({
             </div>
 
             <form onSubmit={handleSaveBirthdayReward} className="space-y-4">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-bold text-[#7A6E67] uppercase mb-1">
                     Gift Value / Discount *
@@ -280,7 +280,7 @@ export default function RewardModals({
                       value={birthdayRewardForm.value}
                       onChange={(e) => setBirthdayRewardForm({ ...birthdayRewardForm, value: e.target.value })}
                       placeholder="e.g. 20"
-                      className="w-full px-3 py-2 text-xs bg-[#FAF7F4] border border-[#EAE3DC] rounded-xl font-bold text-[#1E1815] focus:outline-none focus:border-[#EC4899]"
+                      className="w-full pl-3 pr-12 py-2 text-xs bg-[#FAF7F4] border border-[#EAE3DC] rounded-xl font-bold text-[#1E1815] focus:outline-none focus:border-[#EC4899]"
                     />
                     <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-[#8C7F78]">
                       {birthdayRewardForm.isPercent ? "%" : "AED"}
@@ -301,7 +301,7 @@ export default function RewardModals({
                       value={birthdayRewardForm.validDays}
                       onChange={(e) => setBirthdayRewardForm({ ...birthdayRewardForm, validDays: e.target.value })}
                       placeholder="e.g. 30"
-                      className="w-full px-3 py-2 text-xs bg-[#FAF7F4] border border-[#EAE3DC] rounded-xl font-bold text-[#1E1815] focus:outline-none focus:border-[#EC4899]"
+                      className="w-full pl-3 pr-12 py-2 text-xs bg-[#FAF7F4] border border-[#EAE3DC] rounded-xl font-bold text-[#1E1815] focus:outline-none focus:border-[#EC4899]"
                     />
                     <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-[#8C7F78]">
                       Days
@@ -403,7 +403,7 @@ export default function RewardModals({
       {/* ============================================================== */}
       {showDeleteBirthdayRewardModal && birthdayRewardToDelete && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white border border-[#EAE3DC] rounded-3xl p-6 sm:p-7 max-w-md w-full shadow-2xl">
+          <div className="bg-white border border-[#EAE3DC] rounded-3xl p-5 sm:p-7 max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl">
             <div className="w-12 h-12 rounded-2xl bg-[#143F26]/10 text-[#143F26] flex items-center justify-center mb-4">
               <AlertTriangle className="w-6 h-6" />
             </div>

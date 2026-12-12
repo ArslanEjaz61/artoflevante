@@ -349,14 +349,14 @@ export default function AuditTab({
                               "recipient", "password", "pin", "newPin", "currentPin"
                             ].includes(k))
                             .map(([k, v]) => (
-                              <span key={k} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#FAF7F4] text-[#7A6E67] border border-[#EAE3DC]">
+                              <span key={k} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#FAF7F4] text-[#7A6E67] border border-[#EAE3DC] max-w-full break-all">
                                 {k}: {typeof v === "object" ? JSON.stringify(v) : String(v)}
                               </span>
                             ))}
                         </div>
                       )}
 
-                      <div className="text-[11px] text-[#8C7F78] mt-1 flex items-center gap-2">
+                      <div className="text-[11px] text-[#8C7F78] mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5">
                         <span className="font-bold text-[#4A3F39]">{staffDisplayName}</span>
                         {l.staffUsername && <span className="font-mono text-[#8C7F78]">(@{l.staffUsername})</span>}
                         <span>•</span>

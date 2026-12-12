@@ -1834,7 +1834,7 @@ export default function AdminPage() {
       {/* ===================== SIDEBAR NAVIGATION ===================== */}
       {/* Fixed drawer sliding from left on mobile, permanent left sidebar on desktop */}
       <aside
-        className={`fixed lg:static inset-y-0 left-0 z-50 w-72 lg:w-64 h-full bg-[#FAF7F4] text-[#1E1815] flex-shrink-0 flex flex-col border-r border-[#EAE3DC] shadow-xl lg:shadow-none transition-transform duration-300 ease-in-out ${mobileMenuOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
+        className={`fixed lg:static inset-y-0 left-0 z-50 w-72 max-w-[85vw] lg:w-64 lg:max-w-none h-full bg-[#FAF7F4] text-[#1E1815] flex-shrink-0 flex flex-col border-r border-[#EAE3DC] shadow-xl lg:shadow-none transition-transform duration-300 ease-in-out ${mobileMenuOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
           }`}
       >
         {/* Brand Header */}
@@ -2017,8 +2017,8 @@ export default function AdminPage() {
       {/* ===================== MAIN CONTENT AREA ===================== */}
       <main className="flex-1 flex flex-col min-w-0 h-full overflow-y-auto">
         {/* Top Navbar */}
-        <header className="bg-white border-b border-[#EAE3DC] px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between sticky top-0 z-20 shadow-2xs">
-          <div className="flex items-center gap-3 min-w-0">
+        <header className="bg-white border-b border-[#EAE3DC] px-3 sm:px-6 py-3 sm:py-4 flex items-center justify-between gap-2 sm:gap-3 sticky top-0 z-20 shadow-2xs">
+          <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0 overflow-hidden">
             {/* Mobile Hamburger Menu Button */}
             <button
               type="button"
@@ -2029,8 +2029,8 @@ export default function AdminPage() {
               <Menu className="w-5 h-5" />
             </button>
 
-            <div className="min-w-0">
-              <h1 className="text-base sm:text-xl font-black tracking-tight text-[#1E1815] capitalize flex items-center gap-2 truncate">
+            <div className="flex-1 min-w-0">
+              <h1 className="block text-sm sm:text-xl font-black tracking-tight text-[#1E1815] capitalize truncate">
                 {tab === "overview" && (
                   overviewBranchFilter !== "all" && allBranches.find((b: any) => b.id === overviewBranchFilter)
                     ? `${allBranches.find((b: any) => b.id === overviewBranchFilter)?.name} Overview`
@@ -2055,7 +2055,7 @@ export default function AdminPage() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             {tab === "branches" && (
               <button
                 onClick={() => {
@@ -2112,7 +2112,7 @@ export default function AdminPage() {
             {/* Customer Portal Link */}
             <Link
               href="/crm"
-              className="flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-xl border border-[#DCD3CB] bg-white hover:bg-[#FAF7F4] text-xs font-bold text-[#0E331E] shadow-2xs transition-all cursor-pointer"
+              className="flex items-center gap-2 p-2 sm:px-3.5 sm:py-2 rounded-xl border border-[#DCD3CB] bg-white hover:bg-[#FAF7F4] text-xs font-bold text-[#0E331E] shadow-2xs transition-all cursor-pointer"
               title="Open Customer Portal"
             >
               <Users className="w-3.5 h-3.5 text-[#0E331E]" />
@@ -2137,7 +2137,7 @@ export default function AdminPage() {
                 }
               }}
               disabled={refreshing}
-              className="flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-xl border border-[#DCD3CB] bg-white hover:bg-[#FAF7F4] text-xs font-bold text-[#4A3F39] shadow-sm transition-all cursor-pointer disabled:opacity-50"
+              className="flex items-center gap-2 p-2 sm:px-3.5 sm:py-2 rounded-xl border border-[#DCD3CB] bg-white hover:bg-[#FAF7F4] text-xs font-bold text-[#4A3F39] shadow-sm transition-all cursor-pointer disabled:opacity-50"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? "animate-spin text-[#143F26]" : ""}`} />
               <span className="hidden sm:inline">Refresh</span>
@@ -2684,7 +2684,7 @@ export default function AdminPage() {
                                   <span>{l.action}</span>
                                 </span>
 
-                                <div className="flex items-center gap-1.5 text-xs text-[#1E1815] font-bold">
+                                <div className="flex flex-wrap items-center gap-1.5 text-xs text-[#1E1815] font-bold">
                                   <span className={`w-5 h-5 rounded-full text-[10px] font-black flex items-center justify-center shrink-0 ${
                                     isCustomerEvent ? "bg-emerald-100 text-emerald-800" : "bg-[#EAE3DC] text-[#4A3F39]"
                                   }`}>

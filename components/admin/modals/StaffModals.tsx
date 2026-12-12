@@ -61,7 +61,7 @@ export default function StaffModals({
       {/* ============================================================== */}
       {showCreateStaffModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white border border-[#EAE3DC] rounded-3xl p-6 sm:p-7 max-w-lg w-full shadow-2xl">
+          <div className="bg-white border border-[#EAE3DC] rounded-3xl p-5 sm:p-7 max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl">
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-extrabold text-lg text-[#1E1815] flex items-center gap-2">
                 <UserPlus className="w-5 h-5 text-[#143F26]" />
@@ -99,7 +99,7 @@ export default function StaffModals({
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-bold text-[#7A6E67] uppercase mb-1">
                     Login Username *
@@ -139,7 +139,7 @@ export default function StaffModals({
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-bold text-[#7A6E67] uppercase mb-1">
                     System Role *
@@ -213,7 +213,7 @@ export default function StaffModals({
       {/* ============================================================== */}
       {showEditStaffModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white border border-[#EAE3DC] rounded-3xl p-6 sm:p-7 max-w-lg w-full shadow-2xl">
+          <div className="bg-white border border-[#EAE3DC] rounded-3xl p-5 sm:p-7 max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl">
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-extrabold text-lg text-[#1E1815] flex items-center gap-2">
                 <Edit2 className="w-5 h-5 text-[#143F26]" />
@@ -250,7 +250,7 @@ export default function StaffModals({
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-bold text-[#7A6E67] uppercase mb-1">
                     Login Username *
@@ -288,7 +288,7 @@ export default function StaffModals({
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-bold text-[#7A6E67] uppercase mb-1">
                     System Role *
@@ -362,7 +362,7 @@ export default function StaffModals({
       {/* ============================================================== */}
       {showDeleteStaffModal && staffToDelete && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white border border-[#EAE3DC] rounded-3xl p-6 sm:p-7 max-w-md w-full shadow-2xl">
+          <div className="bg-white border border-[#EAE3DC] rounded-3xl p-5 sm:p-7 max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl">
             <div className="w-12 h-12 rounded-2xl bg-[#143F26]/10 text-[#143F26] flex items-center justify-center mb-4">
               <AlertTriangle className="w-6 h-6" />
             </div>

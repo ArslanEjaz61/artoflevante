@@ -70,7 +70,7 @@ export default function OfferModals({
       {/* ============================================================== */}
       {showCreateOfferModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-hidden">
-          <div className="bg-white border border-[#EAE3DC] rounded-3xl p-6 sm:p-7 max-w-xl w-full shadow-2xl max-h-[90vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+          <div className="bg-white border border-[#EAE3DC] rounded-3xl p-4 sm:p-7 max-w-xl w-full shadow-2xl max-h-[90vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between mb-4 shrink-0">
               <h3 className="font-extrabold text-lg text-[#1E1815] flex items-center gap-2">
                 <Tag className="w-5 h-5 text-[#0E331E]" />
@@ -123,7 +123,7 @@ export default function OfferModals({
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-bold text-[#7A6E67] uppercase mb-1">
                     Discount Value *
@@ -155,7 +155,7 @@ export default function OfferModals({
 
               {/* ===================== PROMOTIONAL BANNER IMAGE UPLOAD ===================== */}
               <div className="p-4 bg-[#FAF7F4] border border-[#EAE3DC] rounded-2xl space-y-3">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <ImageIcon className="w-4 h-4 text-[#0E331E]" />
                     <label className="text-xs font-black text-[#1E1815] uppercase tracking-wide">
@@ -332,7 +332,7 @@ export default function OfferModals({
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-bold text-[#7A6E67] uppercase mb-1">
                     Start Date (Optional)
@@ -365,7 +365,7 @@ export default function OfferModals({
                 </span>
               </div>
 
-              <div className="pt-4 border-t border-[#EAE3DC] flex items-center justify-end gap-2 shrink-0">
+              <div className="pt-4 border-t border-[#EAE3DC] flex flex-wrap items-center justify-end gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={() => setShowCreateOfferModal(false)}
@@ -450,7 +450,7 @@ export default function OfferModals({
 
                 {/* Promotional Banner Image Upload with WebP Optimizer */}
                 <div className="p-4 rounded-2xl bg-[#FAF7F4] border border-[#EAE3DC] space-y-3">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <label className="text-xs font-extrabold text-[#1E1815] flex items-center gap-1.5 uppercase">
                       <ImageIcon className="w-4 h-4 text-[#0E331E]" />
                       <span>Promotional Banner Image</span>
@@ -523,7 +523,7 @@ export default function OfferModals({
                   )}
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-xs font-bold text-[#7A6E67] uppercase mb-1">
                       Discount Value *
@@ -571,7 +571,7 @@ export default function OfferModals({
 
                 {/* Multi-Branch Outlets Assignment */}
                 <div className="p-3.5 rounded-2xl bg-[#FAF7F4] border border-[#EAE3DC] space-y-2.5">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <span className="text-xs font-bold text-[#1E1815] block">
                         Assigned Outlet Branches
@@ -650,7 +650,7 @@ export default function OfferModals({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-xs font-bold text-[#7A6E67] uppercase mb-1">
                       Start Date
@@ -689,7 +689,7 @@ export default function OfferModals({
                 </div>
               </div>
 
-              <div className="p-4 px-6 border-t border-[#EAE3DC] bg-[#FAF7F4] flex items-center justify-end gap-2 shrink-0">
+              <div className="p-4 px-4 sm:px-6 border-t border-[#EAE3DC] bg-[#FAF7F4] flex flex-wrap items-center justify-end gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={() => setShowEditOfferModal(false)}

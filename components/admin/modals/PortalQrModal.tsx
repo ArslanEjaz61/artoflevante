@@ -26,7 +26,7 @@ export default function PortalQrModal({
       {/* ============================================================== */}
       {showPortalQrModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-[#FAF7F4] border border-[#EAE3DC] rounded-3xl p-6 sm:p-7 max-w-md w-full shadow-2xl relative text-center animate-in fade-in zoom-in-95 duration-200">
+          <div className="bg-[#FAF7F4] border border-[#EAE3DC] rounded-3xl p-5 sm:p-7 max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl relative text-center animate-in fade-in zoom-in-95 duration-200">
             {/* Close Button */}
             <button
               onClick={() => setShowPortalQrModal(false)}

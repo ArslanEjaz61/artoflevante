@@ -168,7 +168,7 @@ export default function EmailTemplateModals({
                 </div>
               </div>
 
-              <div className="p-4 px-6 border-t border-[#EAE3DC] bg-[#FAF7F4] flex items-center justify-between shrink-0">
+              <div className="p-4 px-4 sm:px-6 border-t border-[#EAE3DC] bg-[#FAF7F4] flex flex-wrap items-center justify-between gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={() =>
@@ -324,7 +324,7 @@ export default function EmailTemplateModals({
                 </div>
               </div>
 
-              <div className="p-4 px-6 border-t border-[#EAE3DC] bg-[#FAF7F4] flex items-center justify-between shrink-0">
+              <div className="p-4 px-4 sm:px-6 border-t border-[#EAE3DC] bg-[#FAF7F4] flex flex-wrap items-center justify-between gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={() =>
@@ -371,13 +371,13 @@ export default function EmailTemplateModals({
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-hidden">
           <div className="bg-[#FAF7F4] border border-[#EAE3DC] rounded-3xl max-w-3xl w-full shadow-2xl flex flex-col max-h-[92vh] overflow-hidden animate-in fade-in zoom-in-95 duration-200">
             {/* Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-[#EAE3DC] bg-white shrink-0">
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-[#0E331E]/10 text-[#0E331E] flex items-center justify-center font-bold">
+            <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3.5 sm:py-4 border-b border-[#EAE3DC] bg-white shrink-0">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-9 h-9 rounded-xl bg-[#0E331E]/10 text-[#0E331E] flex items-center justify-center font-bold shrink-0">
                   <Eye className="w-5 h-5" />
                 </div>
-                <div>
-                  <h3 className="font-extrabold text-base text-[#1E1815] flex items-center gap-2">
+                <div className="min-w-0">
+                  <h3 className="font-extrabold text-base text-[#1E1815] flex flex-wrap items-center gap-2">
                     <span>Live Rendered Email Preview</span>
                     {previewEmailData.category && (
                       <span className="px-2 py-0.5 rounded-full bg-[#0E331E]/10 text-[#0E331E] text-[10px] font-black uppercase">
@@ -509,7 +509,7 @@ export default function EmailTemplateModals({
             </div>
 
             {/* Footer */}
-            <div className="p-3.5 px-6 border-t border-[#EAE3DC] bg-white flex items-center justify-between shrink-0">
+            <div className="p-3.5 px-4 sm:px-6 border-t border-[#EAE3DC] bg-white flex flex-wrap items-center justify-between gap-2 shrink-0">
               <span className="text-xs text-[#7A6E67]">
                 Tags previewed with simulated member: <strong className="text-[#1E1815]">Sara Al Nuaimi (250 pts)</strong>
               </span>

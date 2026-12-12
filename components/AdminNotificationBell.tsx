@@ -178,9 +178,15 @@ export function AdminNotificationBell() {
 
       {/* Dropdown Panel */}
       {open && (
-        <div className="absolute right-0 mt-2 w-80 sm:w-96 max-w-[calc(100vw-24px)] bg-white border border-[#EAE3DC] rounded-3xl shadow-2xl z-50 overflow-hidden flex flex-col animate-in fade-in slide-in-from-top-2 duration-150">
-          {/* Header */}
-          <div className="p-4 bg-gradient-to-r from-[#FAF7F4] to-[#F5EFE9] border-b border-[#EAE3DC] flex items-center justify-between">
+        <>
+          <div
+            className="fixed inset-0 bg-black/15 z-40 sm:hidden"
+            onClick={() => setOpen(false)}
+            aria-hidden="true"
+          />
+          <div className="fixed right-3 top-15 w-[calc(100vw-1.5rem)] max-w-[300px] sm:w-96 sm:max-w-none sm:top-full sm:mt-2 sm:right-0 sm:absolute max-h-[68dvh] sm:max-h-[calc(100dvh-5rem)] bg-white border border-[#EAE3DC] rounded-2xl sm:rounded-3xl shadow-2xl z-50 overflow-hidden flex flex-col animate-in fade-in slide-in-from-top-2 duration-150">
+            {/* Header */}
+            <div className="p-3 sm:p-4 bg-gradient-to-r from-[#FAF7F4] to-[#F5EFE9] border-b border-[#EAE3DC] flex items-center justify-between gap-2 shrink-0">
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 rounded-xl bg-[#0E331E]/10 text-[#0E331E] flex items-center justify-center font-bold">
                 <Bell className="w-4 h-4" />
@@ -216,7 +222,7 @@ export function AdminNotificationBell() {
           </div>
 
           {/* Filter Pills */}
-          <div className="px-3 py-2 bg-white border-b border-[#EAE3DC] flex items-center justify-between text-[11px]">
+          <div className="px-2.5 py-1.5 sm:px-3 sm:py-2 bg-white border-b border-[#EAE3DC] flex flex-wrap items-center justify-between gap-1.5 text-[11px] shrink-0">
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
@@ -245,13 +251,13 @@ export function AdminNotificationBell() {
           </div>
 
           {/* List Content */}
-          <div className="max-h-96 overflow-y-auto divide-y divide-[#EAE3DC]">
+          <div className="flex-1 min-h-0 max-h-[44dvh] sm:max-h-96 overflow-y-auto divide-y divide-[#EAE3DC]">
             {filteredList.length > 0 ? (
               filteredList.map((item) => (
                 <div
                   key={item.id}
                   onClick={() => !item.isRead && handleMarkSingleRead(item.id)}
-                  className={`p-3 sm:p-3.5 transition-colors flex items-start gap-3 relative cursor-pointer ${
+                  className={`p-2.5 sm:p-3.5 transition-colors flex items-start gap-2.5 sm:gap-3 relative cursor-pointer ${
                     !item.isRead
                       ? "bg-emerald-50/50 hover:bg-emerald-50/80 border-l-4 border-[#143F26]"
                       : "bg-white hover:bg-[#FAF7F4] border-l-4 border-transparent"
@@ -305,7 +311,7 @@ export function AdminNotificationBell() {
           </div>
 
           {/* Footer */}
-          <div className="p-2.5 bg-[#FAF7F4] border-t border-[#EAE3DC] flex items-center justify-between text-xs">
+          <div className="p-2 sm:p-3 bg-[#FAF7F4] border-t border-[#EAE3DC] flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
             <div className="flex items-center gap-2">
               <button
                 type="button"
@@ -334,7 +340,8 @@ export function AdminNotificationBell() {
               <span>Refresh</span>
             </button>
           </div>
-        </div>
+          </div>
+        </>
       )}
     </div>
   );

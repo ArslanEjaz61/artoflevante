@@ -1012,45 +1012,48 @@ function OutletContent() {
                   Mobile number
                 </label>
 
-                <div className="flex gap-2.5 items-center">
-                  <CountryCodePicker
-                    value={countryCode}
-                    onChange={(val) => {
-                      setCountryCode(val);
-                      if (searchErr) setSearchErr("");
-                    }}
-                    disabled={searchBusy}
-                  />
+                <div className="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center">
+                  <div className="flex gap-2 items-center flex-1 min-w-0">
+                    <CountryCodePicker
+                      value={countryCode}
+                      onChange={(val) => {
+                        setCountryCode(val);
+                        if (searchErr) setSearchErr("");
+                      }}
+                      disabled={searchBusy}
+                    />
 
-                  <input
-                    id="cust-phone-input"
-                    type="tel"
-                    placeholder={currentCountry.placeholder || `Enter ${currentCountry.max}-digit number`}
-                    value={mobileInput}
-                    maxLength={currentCountry.max}
-                    onChange={(e) => {
-                      let raw = e.target.value.replace(/\D/g, "");
-                      if (raw.startsWith("00")) raw = raw.slice(2);
-                      if (raw.startsWith(countryCode) && raw.length > currentCountry.max) {
-                        raw = raw.slice(countryCode.length);
-                      }
-                      if (raw.startsWith("0")) raw = raw.replace(/^0+/, "");
-                      setMobileInput(raw.slice(0, currentCountry.max));
-                      if (!raw) {
-                        setSearchErr("");
-                        setNotFoundTarget(null);
-                      }
-                    }}
-                    autoFocus
-                    required
-                    className="flex-1 min-w-0 px-4 h-11 bg-white border border-[#EAE3DC] rounded-xl text-base font-bold text-[#1E1815] placeholder:text-[#B5AAA2] focus:outline-none focus:border-[#0E331E] shadow-2xs transition-colors"
-                  />
+                    <input
+                      id="cust-phone-input"
+                      type="tel"
+                      inputMode="numeric"
+                      placeholder={currentCountry.placeholder || `Enter ${currentCountry.max}-digit number`}
+                      value={mobileInput}
+                      maxLength={currentCountry.max}
+                      onChange={(e) => {
+                        let raw = e.target.value.replace(/\D/g, "");
+                        if (raw.startsWith("00")) raw = raw.slice(2);
+                        if (raw.startsWith(countryCode) && raw.length > currentCountry.max) {
+                          raw = raw.slice(countryCode.length);
+                        }
+                        if (raw.startsWith("0")) raw = raw.replace(/^0+/, "");
+                        setMobileInput(raw.slice(0, currentCountry.max));
+                        if (!raw) {
+                          setSearchErr("");
+                          setNotFoundTarget(null);
+                        }
+                      }}
+                      autoFocus
+                      required
+                      className="flex-1 min-w-0 w-full px-3.5 sm:px-4 h-11 bg-white border border-[#EAE3DC] rounded-xl text-base font-bold text-[#1E1815] placeholder:text-[#B5AAA2] focus:outline-none focus:border-[#0E331E] shadow-2xs transition-colors"
+                    />
+                  </div>
 
                   <button
                     type="submit"
                     disabled={!isMobileValid || searchBusy}
                     title={!isMobileValid ? `Please enter complete ${currentCountry.max}-digit number` : "Open Customer Profile"}
-                    className="py-3 px-6 h-11 rounded-xl bg-[#0E331E] hover:bg-[#067C2E] text-white font-black text-xs uppercase tracking-wider shadow-md transition-all active:scale-[0.98] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shrink-0 flex items-center justify-center gap-2"
+                    className="w-full sm:w-auto py-3 px-6 h-11 rounded-xl bg-[#0E331E] hover:bg-[#067C2E] text-white font-black text-xs uppercase tracking-wider shadow-md transition-all active:scale-[0.98] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shrink-0 flex items-center justify-center gap-2"
                   >
                     {searchBusy ? (
                       <>
@@ -1365,7 +1368,7 @@ function OutletContent() {
                               value={invoiceNumber}
                               onChange={(e) => setInvoiceNumber(e.target.value.replace(/[^0-9a-zA-Z-]/g, '').toUpperCase())}
                               required
-                              className="flex-1 px-3.5 sm:px-4 py-2.5 sm:py-3.5 bg-transparent font-mono text-sm font-bold text-[#1E1815] placeholder:text-[#B5AAA2] focus:outline-none"
+                              className="flex-1 min-w-0 w-full px-3.5 sm:px-4 py-2.5 sm:py-3.5 bg-transparent font-mono text-sm font-bold text-[#1E1815] placeholder:text-[#B5AAA2] focus:outline-none"
                             />
                           </div>
                           <p className="text-[10px] text-[#7A6E67] font-mono mt-1">
@@ -1804,7 +1807,7 @@ function OutletContent() {
                                 value={invoiceNumber}
                                 onChange={(e) => setInvoiceNumber(e.target.value.replace(/[^0-9a-zA-Z-]/g, '').toUpperCase())}
                                 required
-                                className="flex-1 px-3.5 sm:px-4 py-2.5 sm:py-3 bg-transparent font-mono text-sm font-bold text-[#1E1815] placeholder:text-[#B5AAA2] focus:outline-none"
+                                className="flex-1 min-w-0 w-full px-3.5 sm:px-4 py-2.5 sm:py-3 bg-transparent font-mono text-sm font-bold text-[#1E1815] placeholder:text-[#B5AAA2] focus:outline-none"
                               />
                             </div>
                             <p className="text-[10px] text-[#7A6E67] font-mono mt-1">
@@ -2421,7 +2424,7 @@ function OutletContent() {
                           setRewardModalErr("");
                         }}
                         placeholder="88280"
-                        className="flex-1 px-3.5 py-2.5 bg-transparent text-xs font-mono font-bold text-[#1E1815] focus:outline-none placeholder:text-[#BDB0A4]"
+                        className="flex-1 min-w-0 w-full px-3.5 py-2.5 bg-transparent text-xs font-mono font-bold text-[#1E1815] focus:outline-none placeholder:text-[#BDB0A4]"
                       />
                     </div>
                   </div>
@@ -2500,7 +2503,7 @@ function OutletContent() {
                           setRewardModalErr("");
                         }}
                         placeholder="88280 (optional)"
-                        className="flex-1 px-3.5 py-2.5 bg-transparent text-xs font-mono font-bold text-[#1E1815] focus:outline-none placeholder:text-[#BDB0A4]"
+                        className="flex-1 min-w-0 w-full px-3.5 py-2.5 bg-transparent text-xs font-mono font-bold text-[#1E1815] focus:outline-none placeholder:text-[#BDB0A4]"
                       />
                     </div>
                     <p className="text-[10px] text-[#7A6E67] font-mono mt-1">
@@ -2519,7 +2522,7 @@ function OutletContent() {
               )}
 
               {/* Action Buttons */}
-              <div className="flex gap-2.5 sm:gap-3 pt-1">
+              <div className="flex flex-col-reverse sm:flex-row gap-2.5 sm:gap-3 pt-1">
                 <button
                   type="button"
                   disabled={isBusy}

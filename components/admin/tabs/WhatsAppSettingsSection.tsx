@@ -390,7 +390,7 @@ export default function WhatsAppSettingsSection() {
         /* DISCONNECTED / SCAN QR STATE */
         <div className="space-y-6">
           {/* Link Mode Switcher */}
-          <div className="flex items-center gap-2 border-b border-[#EAE3DC] pb-3">
+          <div className="flex flex-wrap items-center gap-2 border-b border-[#EAE3DC] pb-3">
             <button
               type="button"
               onClick={() => setLinkMode("qr")}
@@ -526,19 +526,19 @@ export default function WhatsAppSettingsSection() {
                   <label className="block text-[11px] font-black text-[#1E1815] uppercase tracking-wider mb-1">
                     Your WhatsApp Phone Number (with Country Code)
                   </label>
-                  <div className="flex gap-2">
+                  <div className="flex flex-col sm:flex-row gap-2">
                     <input
                       type="text"
                       placeholder="e.g. +971501234567 or +923001234567"
                       value={pairingPhone}
                       onChange={(e) => setPairingPhone(e.target.value)}
                       required
-                      className="flex-1 px-3.5 py-2.5 bg-white border border-[#EAE3DC] rounded-xl text-xs font-mono font-bold text-[#1E1815] focus:outline-none focus:border-[#0E331E]"
+                      className="flex-1 min-w-0 w-full px-3.5 py-2.5 bg-white border border-[#EAE3DC] rounded-xl text-xs font-mono font-bold text-[#1E1815] focus:outline-none focus:border-[#0E331E]"
                     />
                     <button
                       type="submit"
                       disabled={pairingLoading || !pairingPhone.trim()}
-                      className="px-4 py-2.5 rounded-xl bg-[#0E331E] hover:bg-[#0F662D] text-white text-xs font-bold transition disabled:opacity-50 cursor-pointer shrink-0 shadow-sm"
+                      className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#0E331E] hover:bg-[#0F662D] text-white text-xs font-bold transition disabled:opacity-50 cursor-pointer shrink-0 shadow-sm"
                     >
                       {pairingLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : "Get Code"}
                     </button>
@@ -551,8 +551,8 @@ export default function WhatsAppSettingsSection() {
                   <span className="text-[10px] font-mono font-black text-emerald-800 uppercase tracking-widest">
                     Enter this code on your phone
                   </span>
-                  <div className="flex items-center justify-center gap-2">
-                    <span className="font-mono text-2xl font-black text-[#1E1815] tracking-widest bg-emerald-50 px-4 py-1.5 rounded-lg border border-emerald-200">
+                  <div className="flex flex-wrap items-center justify-center gap-2">
+                    <span className="font-mono text-xl sm:text-2xl font-black text-[#1E1815] tracking-widest bg-emerald-50 px-4 py-1.5 rounded-lg border border-emerald-200">
                       {statusData.pairingCode}
                     </span>
                     <button

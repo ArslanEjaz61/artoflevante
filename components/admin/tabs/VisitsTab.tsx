@@ -160,13 +160,13 @@ export default function VisitsTab({
                   <table className="w-full text-left text-xs text-[#1E1815]">
                     <thead className="bg-[#FAF7F4] border-b border-[#EAE3DC] text-[11px] uppercase tracking-wider text-[#7A6E67] font-bold">
                       <tr>
-                        <th className="py-3 px-4">Customer</th>
-                        <th className="py-3 px-4">Branch Visited</th>
-                        <th className="py-3 px-4">Coupon Passcode</th>
-                        <th className="py-3 px-4">Check-in Method</th>
-                        <th className="py-3 px-4">Visit #</th>
-                        <th className="py-3 px-4">Points</th>
-                        <th className="py-3 px-4 text-right">Timestamp</th>
+                        <th className="py-3 px-4 whitespace-nowrap">Customer</th>
+                        <th className="py-3 px-4 whitespace-nowrap">Branch Visited</th>
+                        <th className="py-3 px-4 whitespace-nowrap">Coupon Passcode</th>
+                        <th className="py-3 px-4 whitespace-nowrap">Check-in Method</th>
+                        <th className="py-3 px-4 whitespace-nowrap">Visit #</th>
+                        <th className="py-3 px-4 whitespace-nowrap">Points</th>
+                        <th className="py-3 px-4 text-right whitespace-nowrap">Timestamp</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#EFE8E1] bg-white">

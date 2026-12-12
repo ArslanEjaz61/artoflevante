@@ -869,7 +869,7 @@ export function CustomerPortalContent({ showCrmHeader = false }: { showCrmHeader
       {/* ============================================================== */}
       {showWelcomeModal && welcomeGift && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white border border-[#EAE3DC] rounded-3xl p-6 sm:p-7 max-w-sm w-full shadow-2xl text-center space-y-4">
+          <div className="bg-white border border-[#EAE3DC] rounded-3xl p-5 sm:p-7 max-w-sm w-full max-h-[90dvh] overflow-y-auto shadow-2xl text-center space-y-4">
             {/* Celebration Mascot Header */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img

@@ -1092,7 +1092,7 @@ export default function CustomerDashboardPage() {
       {/* ============================================================== */}
       {showSwitchModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-in fade-in">
-          <div className="w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl p-6 border border-[#EAE3DC] shadow-2xl space-y-5 animate-in slide-in-from-bottom-6">
+          <div className="w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 border border-[#EAE3DC] shadow-2xl space-y-5 max-h-[90dvh] overflow-y-auto animate-in slide-in-from-bottom-6">
             {/* Header */}
             <div className="flex items-center justify-between border-b border-[#EAE3DC] pb-4">
               <div className="flex items-center gap-3">
@@ -1119,23 +1119,23 @@ export default function CustomerDashboardPage() {
             {!editing ? (
               <div className="space-y-3">
                 <div className="p-4 bg-[#FAF7F4] rounded-2xl border border-[#EAE3DC] text-xs space-y-2">
-                  <div className="flex justify-between py-1 border-b border-[#EAE3DC]/60">
-                    <span className="text-[#7A6E67]">Home Branch</span>
-                    <span className="font-bold text-[#1E1815]">{customer.homeBranch?.name || "All Branches"}</span>
+                  <div className="flex justify-between gap-2 py-1 border-b border-[#EAE3DC]/60">
+                    <span className="text-[#7A6E67] shrink-0">Home Branch</span>
+                    <span className="font-bold text-[#1E1815] text-right">{customer.homeBranch?.name || "All Branches"}</span>
                   </div>
-                  <div className="flex justify-between py-1 border-b border-[#EAE3DC]/60">
-                    <span className="text-[#7A6E67]">Phone Number</span>
-                    <span className="font-mono font-bold text-[#1E1815]">
+                  <div className="flex justify-between gap-2 py-1 border-b border-[#EAE3DC]/60">
+                    <span className="text-[#7A6E67] shrink-0">Phone Number</span>
+                    <span className="font-mono font-bold text-[#1E1815] text-right">
                       {customer.mobile ? (customer.mobile.startsWith("+") ? customer.mobile : `+${customer.mobile}`) : "—"}
                     </span>
                   </div>
-                  <div className="flex justify-between py-1 border-b border-[#EAE3DC]/60">
-                    <span className="text-[#7A6E67]">Email Address</span>
-                    <span className="font-bold text-[#1E1815]">{customer.email || "Not set"}</span>
+                  <div className="flex justify-between gap-2 py-1 border-b border-[#EAE3DC]/60">
+                    <span className="text-[#7A6E67] shrink-0">Email Address</span>
+                    <span className="font-bold text-[#1E1815] text-right break-all">{customer.email || "Not set"}</span>
                   </div>
-                  <div className="flex justify-between py-1">
-                    <span className="text-[#7A6E67]">Member Since</span>
-                    <span className="font-bold text-[#1E1815]">
+                  <div className="flex justify-between gap-2 py-1">
+                    <span className="text-[#7A6E67] shrink-0">Member Since</span>
+                    <span className="font-bold text-[#1E1815] text-right">
                       {new Date(customer.memberSince || customer.createdAt).toLocaleDateString()}
                     </span>
                   </div>
@@ -1265,7 +1265,7 @@ export default function CustomerDashboardPage() {
       {/* ============================================================== */}
       {showBillModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in">
-          <div className="w-full max-w-md bg-white border border-[#EAE3DC] rounded-3xl p-6 shadow-2xl text-[#1E1815] space-y-4">
+          <div className="w-full max-w-md bg-white border border-[#EAE3DC] rounded-3xl p-5 sm:p-6 shadow-2xl text-[#1E1815] space-y-4 max-h-[90dvh] overflow-y-auto">
             <div className="flex items-start justify-between border-b border-[#EAE3DC] pb-3">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-2xl bg-[#0E331E] text-white flex items-center justify-center shadow-md shadow-[#0E331E]/20">
@@ -1349,7 +1349,7 @@ export default function CustomerDashboardPage() {
       {/* ============================================================== */}
       {showPortalQrModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-[#FAF7F4] border border-[#EAE3DC] rounded-3xl p-6 sm:p-7 max-w-sm w-full shadow-2xl relative text-center animate-in fade-in zoom-in-95 duration-200">
+          <div className="bg-[#FAF7F4] border border-[#EAE3DC] rounded-3xl p-5 sm:p-7 max-w-sm w-full max-h-[90dvh] overflow-y-auto shadow-2xl relative text-center animate-in fade-in zoom-in-95 duration-200">
             {/* Close Button */}
             <button
               onClick={() => setShowPortalQrModal(false)}
@@ -1412,7 +1412,7 @@ export default function CustomerDashboardPage() {
       {/* ============================================================== */}
       {selectedReceipt && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200">
-          <div className="w-full max-w-sm bg-white rounded-3xl p-6 border border-emerald-200 shadow-2xl text-center space-y-4 animate-in zoom-in-95 duration-200 relative">
+          <div className="w-full max-w-sm bg-white rounded-3xl p-5 sm:p-6 border border-emerald-200 shadow-2xl text-center space-y-4 max-h-[90dvh] overflow-y-auto animate-in zoom-in-95 duration-200 relative">
             {/* Close Button */}
             <button
               onClick={() => setSelectedReceipt(null)}
@@ -1517,7 +1517,7 @@ export default function CustomerDashboardPage() {
       {/* ============================================================== */}
       {popupOffer && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200">
-          <div className="bg-white border border-[#EAE3DC] rounded-3xl max-w-sm w-full shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200 relative">
+          <div className="bg-white border border-[#EAE3DC] rounded-3xl max-w-sm w-full max-h-[90dvh] overflow-y-auto shadow-2xl animate-in zoom-in-95 duration-200 relative">
             {/* Top decorative gradient bar */}
             <div className="h-2 bg-gradient-to-r from-[#0E331E] via-[#D4AF37] to-[#0E331E]" />
 

@@ -251,7 +251,7 @@ export default function OffersTab({
                             )}
 
                             {/* Card Header: Status & Value */}
-                            <div className="flex items-center justify-between mb-3">
+                            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                               {isLive ? (
                                 <span className="px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#1E7A4D]/10 text-[#1E7A4D] border border-[#1E7A4D]/30 flex items-center gap-1.5">
                                   <span className="w-1.5 h-1.5 rounded-full bg-[#1E7A4D] animate-pulse" />
@@ -284,7 +284,7 @@ export default function OffersTab({
 
                             {/* ================= PROMINENT BRANCH LOCATION BADGES ================= */}
                             <div className="mt-4 pt-3 border-t border-[#EFE8E1]">
-                              <div className="flex items-center justify-between text-xs mb-1.5">
+                              <div className="flex flex-wrap items-center justify-between gap-1 text-xs mb-1.5">
                                 <span className="font-extrabold text-[#7A6E67] uppercase text-[10px] tracking-wider">
                                   Branch Outlets:
                                 </span>
@@ -317,7 +317,7 @@ export default function OffersTab({
 
                             {/* Schedule Details */}
                             {(o.startsAt || o.endsAt) && (
-                              <div className={`mt-3 flex items-center justify-between text-xs px-2.5 py-1.5 rounded-xl border ${
+                              <div className={`mt-3 flex flex-wrap items-center justify-between gap-1 text-xs px-2.5 py-1.5 rounded-xl border ${
                                 isExpired
                                   ? "bg-amber-500/10 border-amber-300/60 text-amber-900"
                                   : "bg-[#FAF7F4] border-[#EAE3DC] text-[#7A6E67]"
@@ -335,12 +335,12 @@ export default function OffersTab({
                           </div>
 
                           {/* Footer Actions */}
-                          <div className="mt-5 pt-4 border-t border-[#EFE8E1] flex items-center justify-between gap-2">
+                          <div className="mt-5 pt-4 border-t border-[#EFE8E1] flex flex-wrap items-center justify-between gap-2">
                             <span className="text-[10px] text-[#7A6E67] font-medium">
                               Created {new Date(o.createdAt).toLocaleDateString()}
                             </span>
                             {offers?.canEdit && (
-                              <div className="flex items-center gap-1.5">
+                              <div className="flex flex-wrap items-center gap-1.5">
                                 <button
                                   type="button"
                                   onClick={() => openEditOffer(o)}
@@ -400,7 +400,7 @@ export default function OffersTab({
                           ? "No offers match your search or branch filter criteria. Try resetting filters."
                           : "No promotional campaigns are currently active. Click below to launch a new campaign."}
                       </p>
-                      <div className="flex items-center justify-center gap-2">
+                      <div className="flex flex-wrap items-center justify-center gap-2">
                         {(offerSearch || offerBranchFilter !== "all" || offerStatusFilter !== "all") && (
                           <button
                             type="button"

@@ -357,7 +357,7 @@ export default function SettingsTab({
                         <KeyRound className="w-5 h-5" />
                       </div>
                       <div>
-                        <h3 className="text-base font-black tracking-tight text-[#1E1815] flex items-center gap-2">
+                        <h3 className="text-base font-black tracking-tight text-[#1E1815] flex flex-wrap items-center gap-2">
                           <span>Admin Security PIN & Login Access</span>
                           <span className="px-2.5 py-0.5 rounded-full bg-[#1E7A4D]/10 text-[#1E7A4D] border border-[#1E7A4D]/20 text-[10px] font-black uppercase tracking-wider">
                             scrypt Hashed
@@ -528,7 +528,7 @@ export default function SettingsTab({
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
                     {/* Rule 1: AED to Points (Earning) */}
                     <div className="bg-[#FAF7F4] border border-[#EAE3DC] rounded-2xl p-4 sm:p-5 space-y-3 sm:space-y-4 shadow-2xs">
-                      <div className="flex items-center justify-between">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
                           <Coins className="w-4 h-4 text-[#C68A1E]" />
                           <h4 className="font-extrabold text-sm text-[#1E1815]">1. Earning Rule (AED ➔ Points)</h4>
@@ -538,7 +538,7 @@ export default function SettingsTab({
                         </span>
                       </div>
 
-                      <div className="grid grid-cols-2 gap-3 items-center">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
                         <div>
                           <label className="block text-[11px] font-bold uppercase tracking-wider text-[#7A6E67] mb-1">
                             Every (Spend Amount)
@@ -552,7 +552,7 @@ export default function SettingsTab({
                               onChange={(e) =>
                                 setSettingsForm({ ...settingsForm, spend_aed_for_points: e.target.value })
                               }
-                              className="w-full px-3 py-2.5 bg-white border border-[#DCD3CB] rounded-xl text-[#1E1815] font-black text-sm focus:outline-none focus:border-[#143F26]"
+                              className="w-full pl-3 pr-12 py-2.5 bg-white border border-[#DCD3CB] rounded-xl text-[#1E1815] font-black text-sm focus:outline-none focus:border-[#143F26]"
                             />
                             <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-[#8C7F78]">
                               {cur}
@@ -573,7 +573,7 @@ export default function SettingsTab({
                               onChange={(e) =>
                                 setSettingsForm({ ...settingsForm, points_earned_per_spend: e.target.value })
                               }
-                              className="w-full px-3 py-2.5 bg-white border border-[#DCD3CB] rounded-xl text-[#1E1815] font-black text-sm focus:outline-none focus:border-[#143F26]"
+                              className="w-full pl-3 pr-12 py-2.5 bg-white border border-[#DCD3CB] rounded-xl text-[#1E1815] font-black text-sm focus:outline-none focus:border-[#143F26]"
                             />
                             <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-[#8C7F78]">
                               pts
@@ -612,7 +612,7 @@ export default function SettingsTab({
 
                     {/* Rule 2: Points to AED (Redemption) */}
                     <div className="bg-[#FAF7F4] border border-[#EAE3DC] rounded-2xl p-4 sm:p-5 space-y-3 sm:space-y-4 shadow-2xs">
-                      <div className="flex items-center justify-between">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
                           <Wallet className="w-4 h-4 text-[#1E7A4D]" />
                           <h4 className="font-extrabold text-sm text-[#1E1815]">2. Redemption Rule (Points ➔ AED)</h4>
@@ -622,7 +622,7 @@ export default function SettingsTab({
                         </span>
                       </div>
 
-                      <div className="grid grid-cols-2 gap-3 items-center">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
                         <div>
                           <label className="block text-[11px] font-bold uppercase tracking-wider text-[#7A6E67] mb-1">
                             Every (Points)
@@ -636,7 +636,7 @@ export default function SettingsTab({
                               onChange={(e) =>
                                 setSettingsForm({ ...settingsForm, points_required_for_redemption: e.target.value })
                               }
-                              className="w-full px-3 py-2.5 bg-white border border-[#DCD3CB] rounded-xl text-[#1E1815] font-black text-sm focus:outline-none focus:border-[#143F26]"
+                              className="w-full pl-3 pr-12 py-2.5 bg-white border border-[#DCD3CB] rounded-xl text-[#1E1815] font-black text-sm focus:outline-none focus:border-[#143F26]"
                             />
                             <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-[#8C7F78]">
                               pts
@@ -657,7 +657,7 @@ export default function SettingsTab({
                               onChange={(e) =>
                                 setSettingsForm({ ...settingsForm, currency_value_per_redemption_points: e.target.value })
                               }
-                              className="w-full px-3 py-2.5 bg-white border border-[#DCD3CB] rounded-xl text-[#1E1815] font-black text-sm focus:outline-none focus:border-[#143F26]"
+                              className="w-full pl-3 pr-12 py-2.5 bg-white border border-[#DCD3CB] rounded-xl text-[#1E1815] font-black text-sm focus:outline-none focus:border-[#143F26]"
                             />
                             <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-[#8C7F78]">
                               {cur}
@@ -833,8 +833,8 @@ export default function SettingsTab({
                         >
                           {/* Top Badge & Actions */}
                           <div>
-                            <div className="flex items-center justify-between mb-3">
-                              <div className="flex items-center gap-2">
+                            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                              <div className="flex flex-wrap items-center gap-2">
                                 <span className="px-3 py-1 rounded-xl bg-gradient-to-r from-[#143F26] to-[#0A2617] text-white font-black text-xs tracking-wider shadow-xs flex items-center gap-1.5">
                                   <Sparkles className="w-3.5 h-3.5" />
                                   <span>{reward.threshold} VISITS</span>
@@ -1014,8 +1014,8 @@ export default function SettingsTab({
                           }`}
                         >
                           <div>
-                            <div className="flex items-center justify-between mb-3">
-                              <div className="flex items-center gap-2">
+                            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                              <div className="flex flex-wrap items-center gap-2">
                                 <span className="px-3 py-1 rounded-xl bg-gradient-to-r from-[#EC4899] to-[#BE185D] text-white font-black text-xs tracking-wider shadow-xs flex items-center gap-1.5">
                                   <Cake className="w-3.5 h-3.5" />
                                   <span>{reward.isPercent ? `${reward.value}% OFF` : reward.value > 0 ? `${reward.value} AED / PTS` : "FREE TREAT"}</span>
@@ -1113,7 +1113,7 @@ export default function SettingsTab({
 
                   {/* Upcoming Birthday Celebrants Sub-Panel */}
                   <div className="pt-4 border-t border-[#EAE3DC]">
-                    <div className="flex items-center justify-between mb-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                       <div className="flex items-center gap-2">
                         <PartyPopper className="w-4 h-4 text-[#EC4899]" />
                         <h4 className="font-extrabold text-sm text-[#1E1815]">
@@ -1450,7 +1450,7 @@ export default function SettingsTab({
                       </div>
 
                       {/* Action Buttons: Live Preview + Send Button */}
-                      <div className="pt-2 flex items-center justify-between gap-3">
+                      <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <button
                           type="button"
                           onClick={() =>
@@ -1461,7 +1461,7 @@ export default function SettingsTab({
                             )
                           }
                           disabled={!campaignForm.content}
-                          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#DCD3CB] hover:border-[#0E331E] text-[#1E1815] hover:text-[#0E331E] font-bold text-xs transition-all cursor-pointer disabled:opacity-40 shadow-2xs"
+                          className="w-full sm:w-auto justify-center flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#DCD3CB] hover:border-[#0E331E] text-[#1E1815] hover:text-[#0E331E] font-bold text-xs transition-all cursor-pointer disabled:opacity-40 shadow-2xs"
                         >
                           <Eye className="w-4 h-4" />
                           <span>Live Output Preview</span>
@@ -1470,7 +1470,7 @@ export default function SettingsTab({
                         <button
                           type="submit"
                           disabled={campaignSending || !campaignForm.subject || !campaignForm.content}
-                          className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#0E331E] to-[#0E331E] hover:from-[#0A2617] text-white font-bold text-xs shadow-md shadow-[#0E331E]/20 transition-all cursor-pointer disabled:opacity-50"
+                          className="w-full sm:w-auto justify-center flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#0E331E] to-[#0E331E] hover:from-[#0A2617] text-white font-bold text-xs shadow-md shadow-[#0E331E]/20 transition-all cursor-pointer disabled:opacity-50"
                         >
                           <Send className="w-4 h-4" />
                           <span>{campaignSending ? "Broadcasting Emails..." : "Send Email Campaign"}</span>
@@ -1484,7 +1484,7 @@ export default function SettingsTab({
                     <div className="space-y-6">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
-                          <h4 className="font-extrabold text-sm sm:text-base text-[#1E1815] flex items-center gap-2">
+                          <h4 className="font-extrabold text-sm sm:text-base text-[#1E1815] flex flex-wrap items-center gap-2">
                             <span>Email Templates &amp; Automated Triggers</span>
                             <span className="px-2 py-0.5 rounded-full bg-[#0E331E]/10 text-[#0E331E] text-[10px] font-black uppercase">
                               {emailTemplates.length} Available
@@ -1561,7 +1561,7 @@ export default function SettingsTab({
                               >
                                 <div>
                                   {/* Top Header Badge */}
-                                  <div className="flex items-center justify-between mb-3 gap-2">
+                                  <div className="flex flex-wrap items-center justify-between mb-3 gap-2">
                                     <span
                                       className={`px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider flex items-center gap-1.5 ${
                                         isBirthday
@@ -1606,7 +1606,7 @@ export default function SettingsTab({
 
                                 {/* Footer Actions */}
                                 <div className="pt-3 border-t border-[#EAE3DC] space-y-2">
-                                  <div className="flex items-center justify-between gap-1.5">
+                                  <div className="flex flex-wrap items-center justify-between gap-1.5">
                                     <button
                                       type="button"
                                       onClick={() => openEmailPreview(tpl.name, tpl.subject, tpl.content, tpl.category)}
@@ -1855,7 +1855,7 @@ export default function SettingsTab({
                   {/* Sub-tab 3: Sent Email History Logs */}
                   {emailSubTab === "logs" && (
                     <div className="space-y-4">
-                      <div className="grid grid-cols-3 gap-3">
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div className="p-3 bg-[#FAF7F4] border border-[#EAE3DC] rounded-xl">
                           <div className="text-[10px] font-bold text-[#7A6E67] uppercase">Total Dispatched</div>
                           <div className="text-lg font-black text-[#1E1815]">{emailStats.totalCount}</div>
@@ -2035,7 +2035,7 @@ export default function SettingsTab({
                     {/* Gemini Settings */}
                     {(settingsForm.receipt_ai_provider || "gemini") === "gemini" && (
                     <div className="p-4.5 rounded-2xl border border-[#EAE3DC] bg-[#FAF7F4] space-y-3">
-                      <div className="flex items-center justify-between">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="font-extrabold text-sm text-[#1E1815] flex items-center gap-2">
                           <span>Google Gemini Configuration</span>
                           {(settingsForm.receipt_ai_provider || "gemini") === "gemini" && (
@@ -2074,7 +2074,7 @@ export default function SettingsTab({
                     {/* OpenAI Settings */}
                     {settingsForm.receipt_ai_provider === "openai" && (
                     <div className="p-4.5 rounded-2xl border border-[#EAE3DC] bg-[#FAF7F4] space-y-3">
-                      <div className="flex items-center justify-between">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="font-extrabold text-sm text-[#1E1815] flex items-center gap-2">
                           <span>OpenAI Configuration</span>
                           {settingsForm.receipt_ai_provider === "openai" && (
@@ -2113,7 +2113,7 @@ export default function SettingsTab({
                     {/* OpenRouter Settings */}
                     {settingsForm.receipt_ai_provider === "openrouter" && (
                     <div className="p-4.5 rounded-2xl border border-[#EAE3DC] bg-[#FAF7F4] space-y-3">
-                      <div className="flex items-center justify-between">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="font-extrabold text-sm text-[#1E1815] flex items-center gap-2">
                           <span>OpenRouter Configuration</span>
                           {settingsForm.receipt_ai_provider === "openrouter" && (
@@ -2197,7 +2197,7 @@ export default function SettingsTab({
                         <Zap className="w-4 h-4 text-sky-700" />
                         <span className="text-xs font-extrabold text-sky-900">Live AI Connection Tester</span>
                       </div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
                         <select
                           value={testProvider}
                           onChange={(e) => setTestProvider(e.target.value as any)}

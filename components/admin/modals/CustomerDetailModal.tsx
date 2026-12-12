@@ -254,17 +254,17 @@ export default function CustomerDetailModal({
                           <Users className="w-3.5 h-3.5 text-[#143F26]" /> Personal Information
                         </h4>
                         <div className="space-y-2.5 text-xs">
-                          <div className="flex justify-between py-1 border-b border-[#EAE3DC]/60">
-                            <span className="text-[#7A6E67]">Full Name</span>
-                            <span className="font-bold text-[#1E1815]">{selectedCustomerData.name}</span>
+                          <div className="flex justify-between gap-2 py-1 border-b border-[#EAE3DC]/60">
+                            <span className="text-[#7A6E67] shrink-0">Full Name</span>
+                            <span className="font-bold text-[#1E1815] text-right">{selectedCustomerData.name}</span>
                           </div>
-                          <div className="flex justify-between py-1 border-b border-[#EAE3DC]/60">
-                            <span className="text-[#7A6E67]">Mobile Phone</span>
-                            <span className="font-mono font-bold text-[#1E1815]">{selectedCustomerData.mobile}</span>
+                          <div className="flex justify-between gap-2 py-1 border-b border-[#EAE3DC]/60">
+                            <span className="text-[#7A6E67] shrink-0">Mobile Phone</span>
+                            <span className="font-mono font-bold text-[#1E1815] text-right">{selectedCustomerData.mobile}</span>
                           </div>
-                          <div className="flex justify-between py-1 border-b border-[#EAE3DC]/60">
-                            <span className="text-[#7A6E67]">Email Address</span>
-                            <span className="font-bold text-[#1E1815]">{selectedCustomerData.email || "—"}</span>
+                          <div className="flex justify-between gap-2 py-1 border-b border-[#EAE3DC]/60">
+                            <span className="text-[#7A6E67] shrink-0">Email Address</span>
+                            <span className="font-bold text-[#1E1815] text-right break-all">{selectedCustomerData.email || "—"}</span>
                           </div>
                           <div className="flex justify-between py-1 border-b border-[#EAE3DC]/60">
                             <span className="text-[#7A6E67]">Date of Birth</span>
@@ -329,7 +329,7 @@ export default function CustomerDetailModal({
                         </div>
 
                         {/* Quick Action Box */}
-                        <div className="p-4 rounded-2xl border border-[#EAE3DC] bg-white flex items-center justify-between">
+                        <div className="p-4 rounded-2xl border border-[#EAE3DC] bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                           <div>
                             <div className="text-xs font-bold text-[#1E1815]">Account Controls</div>
                             <div className="text-[11px] text-[#7A6E67]">

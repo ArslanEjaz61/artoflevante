@@ -243,7 +243,7 @@ export default function StoreCrmPage() {
             <span>Back to All Stores</span>
           </Link>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
             <button
               type="button"
               onClick={() => fetchStoreData(true)}
@@ -325,8 +325,8 @@ export default function StoreCrmPage() {
             {/* Codes Cards (Branch Code + 24H Coupon) */}
             <div className="flex flex-wrap items-center gap-3">
               {/* 1. Branch Outlet Code */}
-              <div className="bg-[#FAF7F4] border border-[#EAE3DC] p-3.5 rounded-2xl flex items-center justify-between gap-4 min-w-[200px] shadow-2xs">
-                <div>
+              <div className="bg-[#FAF7F4] border border-[#EAE3DC] p-3.5 rounded-2xl flex items-center justify-between gap-3 w-full sm:w-auto sm:min-w-[200px] shadow-2xs">
+                <div className="min-w-0">
                   <div className="text-[10px] font-black uppercase tracking-wider text-[#0E331E] flex items-center gap-1">
                     <Store className="w-3 h-3" />
                     <span>Branch Outlet Code</span>
@@ -354,8 +354,8 @@ export default function StoreCrmPage() {
 
               {/* 2. Daily 24H Visit Coupon */}
               {store.dailyCode && (
-                <div className="bg-[#FAF7F4] border border-[#EAE3DC] p-3.5 rounded-2xl flex items-center justify-between gap-4 min-w-[220px] shadow-2xs">
-                  <div>
+                <div className="bg-[#FAF7F4] border border-[#EAE3DC] p-3.5 rounded-2xl flex items-center justify-between gap-3 w-full sm:w-auto sm:min-w-[220px] shadow-2xs">
+                  <div className="min-w-0">
                     <div className="text-[10px] font-black uppercase tracking-wider text-[#0E331E] flex items-center gap-1">
                       <Sparkles className="w-3 h-3" />
                       <span>24H Visit Coupon</span>
@@ -403,11 +403,11 @@ export default function StoreCrmPage() {
             </span>
           </div>
 
-          <div className="flex items-center gap-1.5 bg-[#FAF7F4] border border-[#EAE3DC] p-1 rounded-xl w-fit">
+          <div className="flex items-center gap-1.5 bg-[#FAF7F4] border border-[#EAE3DC] p-1 rounded-xl w-full sm:w-fit max-w-full overflow-x-auto custom-scrollbar">
             <button
               type="button"
               onClick={() => handleDateFilterChange("all")}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                 storeDateFilter === "all"
                   ? "bg-[#0E331E] text-white shadow-xs"
                   : "text-[#7A6E67] hover:text-[#1E1815]"
@@ -418,7 +418,7 @@ export default function StoreCrmPage() {
             <button
               type="button"
               onClick={() => handleDateFilterChange("today")}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                 storeDateFilter === "today"
                   ? "bg-[#0E331E] text-white shadow-xs"
                   : "text-[#7A6E67] hover:text-[#1E1815]"
@@ -429,7 +429,7 @@ export default function StoreCrmPage() {
             <button
               type="button"
               onClick={() => handleDateFilterChange("7days")}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                 storeDateFilter === "7days"
                   ? "bg-[#0E331E] text-white shadow-xs"
                   : "text-[#7A6E67] hover:text-[#1E1815]"
@@ -440,7 +440,7 @@ export default function StoreCrmPage() {
             <button
               type="button"
               onClick={() => handleDateFilterChange("30days")}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                 storeDateFilter === "30days"
                   ? "bg-[#0E331E] text-white shadow-xs"
                   : "text-[#7A6E67] hover:text-[#1E1815]"
@@ -634,7 +634,7 @@ export default function StoreCrmPage() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Live Feed List (2 Cols) */}
             <div className="lg:col-span-2 bg-white border border-[#EAE3DC] rounded-3xl p-6 shadow-sm">
-              <div className="flex items-center justify-between gap-3 mb-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 mb-4">
                 <div>
                   <h2 className="font-extrabold text-base text-[#1E1815] flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-[#1E7A4D] animate-ping" />
@@ -644,7 +644,7 @@ export default function StoreCrmPage() {
                     Real-time transaction feed processed at {store.name} (Tap any member to view profile)
                   </p>
                 </div>
-                <span className="text-xs font-bold text-[#0E331E]">
+                <span className="text-xs font-bold text-[#0E331E] shrink-0">
                   {transactions.length} orders recorded
                 </span>
               </div>
@@ -664,18 +664,18 @@ export default function StoreCrmPage() {
                       onClick={() => t.customerId && openCustomerDetail(t.customerId)}
                       className="p-4 rounded-2xl bg-[#FAF7F4] hover:bg-white border border-[#EAE3DC] hover:border-[#0E331E]/30 hover:shadow-xs transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer group"
                     >
-                      <div className="flex items-center gap-3.5">
+                      <div className="flex items-center gap-3.5 min-w-0">
                         <div className="w-10 h-10 rounded-xl bg-white border border-[#EAE3DC] group-hover:border-[#0E331E]/30 flex items-center justify-center font-bold text-xs text-[#0E331E] shrink-0 shadow-2xs">
                           <Receipt className="w-4 h-4" />
                         </div>
-                        <div>
-                          <div className="font-extrabold text-sm text-[#1E1815] group-hover:text-[#0E331E] flex items-center gap-2 transition-colors">
+                        <div className="min-w-0">
+                          <div className="font-extrabold text-sm text-[#1E1815] group-hover:text-[#0E331E] flex flex-wrap items-center gap-2 transition-colors">
                             <span>{t.customerName}</span>
                             <span className="text-[11px] font-mono text-[#7A6E67]">
                               {t.customerMobile}
                             </span>
                           </div>
-                          <div className="text-xs text-[#7A6E67] flex items-center gap-2 mt-0.5">
+                          <div className="text-xs text-[#7A6E67] flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5">
                             <span>Inv #{t.invoiceNumber}</span>
                             <span>•</span>
                             <span>By: {t.staffName}</span>
@@ -861,8 +861,8 @@ export default function StoreCrmPage() {
             {/* Header & Controls */}
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
               <div>
-                <h2 className="font-extrabold text-base text-[#1E1815] flex items-center gap-2">
-                  <UserCheck className="w-4 h-4 text-[#0E331E]" />
+                <h2 className="font-extrabold text-base text-[#1E1815] flex flex-wrap items-center gap-2">
+                  <UserCheck className="w-4 h-4 text-[#0E331E] shrink-0" />
                   <span>Store Visitors &amp; In-Store Check-ins ({filteredVisitors.length})</span>
                   <span className="text-xs font-bold text-[#0E331E] bg-[#0E331E]/10 px-2.5 py-0.5 rounded-lg border border-[#0E331E]/20">
                     {storeDateFilter === "all" ? "All Time" : storeDateFilter === "today" ? "Today" : storeDateFilter === "7days" ? "Past 7 Days" : "Past 30 Days"}
@@ -873,13 +873,13 @@ export default function StoreCrmPage() {
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3 w-full lg:w-auto">
                 {/* Filter Selector */}
-                <div className="flex items-center gap-1 bg-[#FAF7F4] border border-[#EAE3DC] p-1 rounded-xl text-xs">
+                <div className="flex items-center gap-1 bg-[#FAF7F4] border border-[#EAE3DC] p-1 rounded-xl text-xs max-w-full overflow-x-auto custom-scrollbar">
                   <button
                     type="button"
                     onClick={() => setVisitorTypeFilter("all")}
-                    className={`px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                       visitorTypeFilter === "all" ? "bg-[#0E331E] text-white shadow-xs" : "text-[#7A6E67] hover:text-[#1E1815]"
                     }`}
                   >
@@ -888,7 +888,7 @@ export default function StoreCrmPage() {
                   <button
                     type="button"
                     onClick={() => setVisitorTypeFilter("CHECK_IN")}
-                    className={`px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                       visitorTypeFilter === "CHECK_IN" ? "bg-[#0E331E] text-white shadow-xs" : "text-[#7A6E67] hover:text-[#1E1815]"
                     }`}
                   >
@@ -897,7 +897,7 @@ export default function StoreCrmPage() {
                   <button
                     type="button"
                     onClick={() => setVisitorTypeFilter("TRANSACTION")}
-                    className={`px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                       visitorTypeFilter === "TRANSACTION" ? "bg-[#0E331E] text-white shadow-xs" : "text-[#7A6E67] hover:text-[#1E1815]"
                     }`}
                   >
@@ -962,7 +962,7 @@ export default function StoreCrmPage() {
                         className="hover:bg-[#0E331E]/5 transition-colors cursor-pointer group"
                       >
                         <td className="py-3 px-3 font-bold text-[#1E1815] group-hover:text-[#0E331E] transition-colors">
-                          <div className="flex items-center gap-2.5">
+                          <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
                             <div className="w-8 h-8 rounded-full bg-[#0E331E]/10 text-[#0E331E] flex items-center justify-center font-black text-xs shrink-0">
                               {v.customerName ? v.customerName.slice(0, 1).toUpperCase() : "V"}
                             </div>
@@ -1185,8 +1185,8 @@ export default function StoreCrmPage() {
           <div className="bg-white border border-[#EAE3DC] rounded-3xl p-6 shadow-sm">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
               <div>
-                <h2 className="font-extrabold text-base text-[#1E1815] flex items-center gap-2">
-                  <Ticket className="w-4 h-4 text-[#0E331E]" />
+                <h2 className="font-extrabold text-base text-[#1E1815] flex flex-wrap items-center gap-2">
+                  <Ticket className="w-4 h-4 text-[#0E331E] shrink-0" />
                   <span>Promotions &amp; Offers for {store.name}</span>
                   <span className="px-2.5 py-0.5 rounded-full bg-[#0E331E]/10 text-[#0E331E] text-xs font-bold">
                     {offers.length} {offers.length === 1 ? "Offer" : "Offers"}
@@ -1223,7 +1223,7 @@ export default function StoreCrmPage() {
                     className="p-5 rounded-2xl border border-[#EAE3DC] bg-[#FAF7F4] hover:bg-white transition-all shadow-2xs flex flex-col justify-between"
                   >
                     <div>
-                      <div className="flex items-center justify-between mb-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                         <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#0E331E]/10 text-[#0E331E] text-[10px] font-black uppercase">
                           <MapPin className="w-3 h-3 text-[#0E331E]" />
                           <span>{store.name}</span>
@@ -1261,14 +1261,14 @@ export default function StoreCrmPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
           <div className="bg-white rounded-3xl sm:rounded-4xl border border-[#EAE3DC] shadow-2xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden animate-in zoom-in-95 duration-200">
             {/* Modal Header */}
-            <div className="p-5 sm:p-6 border-b border-[#EAE3DC] flex items-center justify-between bg-[#FAF7F4] shrink-0">
-              <div className="flex items-center gap-3.5">
+            <div className="p-4 sm:p-6 border-b border-[#EAE3DC] flex items-center justify-between gap-3 bg-[#FAF7F4] shrink-0">
+              <div className="flex items-center gap-3.5 min-w-0">
                 <div className="w-12 h-12 rounded-2xl bg-[#0E331E] text-white flex items-center justify-center font-black text-lg shadow-sm shrink-0">
                   {custDetail.name ? custDetail.name.slice(0, 2).toUpperCase() : "CU"}
                 </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <h2 className="text-lg sm:text-xl font-black text-[#1E1815]">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h2 className="text-lg sm:text-xl font-black text-[#1E1815] truncate">
                       {custDetail.name}
                     </h2>
                     <span
@@ -1292,7 +1292,7 @@ export default function StoreCrmPage() {
               <button
                 type="button"
                 onClick={closeCustomerDetail}
-                className="p-2 rounded-xl bg-white hover:bg-[#EFE9E2] border border-[#EAE3DC] text-[#7A6E67] hover:text-[#1E1815] transition-colors cursor-pointer"
+                className="p-2 rounded-xl bg-white hover:bg-[#EFE9E2] border border-[#EAE3DC] text-[#7A6E67] hover:text-[#1E1815] transition-colors cursor-pointer shrink-0"
                 title="Close"
               >
                 <X className="w-5 h-5" />
@@ -1351,11 +1351,11 @@ export default function StoreCrmPage() {
             </div>
 
             {/* Modal Nav Tabs */}
-            <div className="px-6 pt-3 flex items-center gap-2 border-b border-[#EAE3DC] bg-white shrink-0 overflow-x-auto">
+            <div className="px-4 sm:px-6 pt-3 flex items-center gap-2 border-b border-[#EAE3DC] bg-white shrink-0 overflow-x-auto custom-scrollbar">
               <button
                 type="button"
                 onClick={() => setCustDetailTab("overview")}
-                className={`px-3.5 py-2 text-xs font-black border-b-2 transition-all cursor-pointer ${
+                className={`px-3.5 py-2 text-xs font-black border-b-2 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                   custDetailTab === "overview"
                     ? "border-[#0E331E] text-[#0E331E]"
                     : "border-transparent text-[#7A6E67] hover:text-[#1E1815]"
@@ -1367,7 +1367,7 @@ export default function StoreCrmPage() {
               <button
                 type="button"
                 onClick={() => setCustDetailTab("transactions")}
-                className={`px-3.5 py-2 text-xs font-black border-b-2 transition-all cursor-pointer ${
+                className={`px-3.5 py-2 text-xs font-black border-b-2 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                   custDetailTab === "transactions"
                     ? "border-[#0E331E] text-[#0E331E]"
                     : "border-transparent text-[#7A6E67] hover:text-[#1E1815]"
@@ -1379,7 +1379,7 @@ export default function StoreCrmPage() {
               <button
                 type="button"
                 onClick={() => setCustDetailTab("rewards")}
-                className={`px-3.5 py-2 text-xs font-black border-b-2 transition-all cursor-pointer ${
+                className={`px-3.5 py-2 text-xs font-black border-b-2 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                   custDetailTab === "rewards"
                     ? "border-[#0E331E] text-[#0E331E]"
                     : "border-transparent text-[#7A6E67] hover:text-[#1E1815]"
@@ -1391,7 +1391,7 @@ export default function StoreCrmPage() {
               <button
                 type="button"
                 onClick={() => setCustDetailTab("visits")}
-                className={`px-3.5 py-2 text-xs font-black border-b-2 transition-all cursor-pointer ${
+                className={`px-3.5 py-2 text-xs font-black border-b-2 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                   custDetailTab === "visits"
                     ? "border-[#0E331E] text-[#0E331E]"
                     : "border-transparent text-[#7A6E67] hover:text-[#1E1815]"
@@ -1403,7 +1403,7 @@ export default function StoreCrmPage() {
               <button
                 type="button"
                 onClick={() => setCustDetailTab("ledger")}
-                className={`px-3.5 py-2 text-xs font-black border-b-2 transition-all cursor-pointer ${
+                className={`px-3.5 py-2 text-xs font-black border-b-2 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                   custDetailTab === "ledger"
                     ? "border-[#0E331E] text-[#0E331E]"
                     : "border-transparent text-[#7A6E67] hover:text-[#1E1815]"
