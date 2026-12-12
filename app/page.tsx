@@ -394,11 +394,11 @@ export function CustomerPortalContent({ showCrmHeader = false }: { showCrmHeader
       {/* ============================================================== */}
       {view === "hero" && (
         <div className="w-full flex flex-col items-center">
-          {/* Artwork (1131 x 1999) in a rounded card. Buttons below are placed in % of the artwork. */}
+          {/* Artwork (579 x 1024) in a rounded card. Buttons below are placed in % of the artwork. */}
           <div className="w-full relative overflow-hidden rounded-[28px] shadow-2xl border border-[#E2DBD0]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/welcome-hero.webp"
+              src="/welcome-hero.webp?v=2"
               alt={`${BRAND} — Loyalty Rewards`}
               className="w-full h-auto block select-none pointer-events-none"
               draggable={false}
@@ -413,7 +413,7 @@ export function CustomerPortalContent({ showCrmHeader = false }: { showCrmHeader
               }}
               aria-label="Join now — Claim 10% off"
               className="absolute rounded-full cursor-pointer bg-transparent hover:bg-[#C8BAA6]/45 active:bg-[#C8BAA6]/70 transition-colors duration-200 focus:outline-none focus-visible:outline-none"
-              style={{ left: "35.0%", top: "57.7%", width: "30.0%", height: "6.6%" }}
+              style={{ left: "35.0%", top: "56.9%", width: "30.0%", height: "4.4%" }}
             />
 
             {/* 2. Already a member? View My Rewards */}
