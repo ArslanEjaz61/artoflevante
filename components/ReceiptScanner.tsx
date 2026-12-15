@@ -167,7 +167,7 @@ export default function ReceiptScanner({ onClaimed }: { onClaimed: () => void })
           <text x="33" y="45" textAnchor="middle" fill="#EFEBE0" fontSize="24" fontWeight="700" fontFamily="Montserrat, sans-serif">$</text>
         </svg>
         <div className="cd-scan-text">
-          <b>Scan your reciept</b>
+          <b>Scan your receipt</b>
           <span>And add points to your account.</span>
         </div>
         <button type="button" onClick={() => cameraRef.current?.click()} className="cd-scan-btn">
@@ -185,7 +185,7 @@ export default function ReceiptScanner({ onClaimed }: { onClaimed: () => void })
             <path d="M10 2h36v42l-4.5-3-4.5 3-4.5-3-4.5 3-4.5-3-4.5 3-4.5-3-4.5 3z" />
             <path d="M17 11h22M17 18h22M17 25h22M17 32h22" strokeLinecap="round" />
           </svg>
-          <span>Upload Reciept</span>
+          <span>Upload Receipt</span>
         </button>
       </div>
 

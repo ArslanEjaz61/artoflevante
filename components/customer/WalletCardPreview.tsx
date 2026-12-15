@@ -48,7 +48,7 @@ export default function WalletCardPreview({
           <div className="wc-value">{name}</div>
         </div>
         <div className="wc-stats">
-          <div>Cupon: {couponDisplay}</div>
+          <div>Coupon: {couponDisplay}</div>
           <div>Loyalty Points: {points}</div>
         </div>
 

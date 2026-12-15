@@ -135,7 +135,7 @@ export default function CustomersTab({
                                   )}
                                 </div>
                                 <div className="text-[10px] text-[#7A6E67]">
-                                  Joined {c.createdAt || c.joinedAt ? new Date(c.createdAt || c.joinedAt).toLocaleDateString() : "—"}
+                                  Joined {c.createdAt || c.joinedAt ? new Date(c.createdAt || c.joinedAt).toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" }) : "—"}
                                 </div>
                               </div>
                             </div>

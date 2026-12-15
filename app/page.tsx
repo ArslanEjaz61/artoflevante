@@ -3,6 +3,7 @@
 import React, { useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { COUNTRIES, DEFAULT_COUNTRY, detectUserCountrySync, detectUserCountry } from "@/lib/mobile";
+import { dmyToIsoDate, formatDmyInput } from "@/lib/format-date";
 import {
   Sparkles,
   ArrowRight,
@@ -289,12 +290,22 @@ export function CustomerPortalContent({ showCrmHeader = false }: { showCrmHeader
       return;
     }
 
+    let normalizedBirthday = "";
+    if (mode === "register" && f.birthday.trim()) {
+      const parsedBday = dmyToIsoDate(f.birthday);
+      if (!parsedBday.ok) {
+        setErr(parsedBday.error);
+        return;
+      }
+      normalizedBirthday = parsedBday.iso;
+    }
+
     setBusy(true);
     try {
       const r = await fetch("/api/auth/start", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...f, mode, loginMethod: "mobile" }),
+        body: JSON.stringify({ ...f, birthday: normalizedBirthday, mode, loginMethod: "mobile" }),
       });
       const d = await r.json();
       if (!r.ok) {
@@ -320,10 +331,15 @@ export function CustomerPortalContent({ showCrmHeader = false }: { showCrmHeader
     setErr("");
     setResendSuccess("");
     try {
+      let normalizedBirthday = "";
+      if (mode === "register" && f.birthday.trim()) {
+        const parsedBday = dmyToIsoDate(f.birthday);
+        if (parsedBday.ok) normalizedBirthday = parsedBday.iso;
+      }
       const payload =
         mode === "login" && loginMethod === "email"
           ? { email: String(f.email || "").trim().toLowerCase(), mode, loginMethod: "email" }
-          : { ...f, mode, loginMethod: "mobile" };
+          : { ...f, birthday: normalizedBirthday, mode, loginMethod: "mobile" };
 
       const r = await fetch("/api/auth/start", {
         method: "POST",
@@ -651,13 +667,16 @@ export function CustomerPortalContent({ showCrmHeader = false }: { showCrmHeader
 
                 <div>
                   <label className="block text-[10px] font-extrabold uppercase text-[#7A6E67] mb-1">
-                    Birthday (for birthday surprises)
+                    Birthday (DD/MM/YYYY — for birthday surprises)
                   </label>
                   <input
-                    type="date"
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={10}
+                    placeholder="DD/MM/YYYY"
                     value={f.birthday}
-                    onChange={setField("birthday")}
-                    className="w-full px-3.5 py-2.5 text-xs bg-[#FAF7F4] border border-[#EAE3DC] rounded-xl text-[#1E1815] focus:outline-none focus:border-[#0E331E]"
+                    onChange={(e) => setF({ ...f, birthday: formatDmyInput(e.target.value) })}
+                    className="w-full px-3.5 py-2.5 text-xs bg-[#FAF7F4] border border-[#EAE3DC] rounded-xl text-[#1E1815] font-mono focus:outline-none focus:border-[#0E331E]"
                   />
                 </div>
 

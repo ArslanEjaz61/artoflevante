@@ -270,7 +270,7 @@ export default function CustomerDetailModal({
                             <span className="text-[#7A6E67]">Date of Birth</span>
                             <span className="font-bold text-[#1E1815]">
                               {selectedCustomerData.birthday
-                                ? new Date(selectedCustomerData.birthday).toLocaleDateString()
+                                ? new Date(selectedCustomerData.birthday).toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" })
                                 : "Not provided"}
                             </span>
                           </div>
@@ -281,7 +281,7 @@ export default function CustomerDetailModal({
                           <div className="flex justify-between py-1">
                             <span className="text-[#7A6E67]">Registration Date</span>
                             <span className="font-bold text-[#1E1815]">
-                              {new Date(selectedCustomerData.createdAt).toLocaleDateString()}
+                              {new Date(selectedCustomerData.createdAt).toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" })}
                             </span>
                           </div>
                         </div>
@@ -452,7 +452,7 @@ export default function CustomerDetailModal({
                                   </strong>
                                 </span>
                                 <span>
-                                  {r.expiresAt ? `Expires: ${new Date(r.expiresAt).toLocaleDateString()}` : "No expiry"}
+                                  {r.expiresAt ? `Expires: ${new Date(r.expiresAt).toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" })}` : "No expiry"}
                                 </span>
                               </div>
                             </div>

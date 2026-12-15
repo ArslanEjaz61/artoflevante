@@ -241,7 +241,7 @@ export default function VisitsTab({
                                 {new Date(v.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                               </div>
                               <div className="text-[10px] text-[#7A6E67]">
-                                {new Date(v.createdAt).toLocaleDateString()}
+                                {new Date(v.createdAt).toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" })}
                               </div>
                             </td>
                           </tr>

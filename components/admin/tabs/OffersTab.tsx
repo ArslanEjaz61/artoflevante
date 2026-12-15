@@ -327,8 +327,8 @@ export default function OffersTab({
                                   <span>{isExpired ? "Expired On:" : "Valid:"}</span>
                                 </span>
                                 <span className={`font-bold text-[11px] ${isExpired ? "text-amber-900 font-mono" : "text-[#1E1815]"}`}>
-                                  {o.startsAt ? new Date(o.startsAt).toLocaleDateString() : "Now"} –{" "}
-                                  {o.endsAt ? new Date(o.endsAt).toLocaleDateString() : "Ongoing"}
+                                  {o.startsAt ? new Date(o.startsAt).toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" }) : "Now"} –{" "}
+                                  {o.endsAt ? new Date(o.endsAt).toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" }) : "Ongoing"}
                                 </span>
                               </div>
                             )}
@@ -337,7 +337,7 @@ export default function OffersTab({
                           {/* Footer Actions */}
                           <div className="mt-5 pt-4 border-t border-[#EFE8E1] flex flex-wrap items-center justify-between gap-2">
                             <span className="text-[10px] text-[#7A6E67] font-medium">
-                              Created {new Date(o.createdAt).toLocaleDateString()}
+                              Created {new Date(o.createdAt).toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" })}
                             </span>
                             {offers?.canEdit && (
                               <div className="flex flex-wrap items-center gap-1.5">

@@ -49,7 +49,7 @@ export default function CustomerDesignB({
         </div>
 
         <div className="cd-stats">
-          <div>Cupon: {couponDisplay}</div>
+          <div>Coupon: {couponDisplay}</div>
           <div>Loyalty Points: {customer?.pointsBalance ?? 0}</div>
         </div>
       </div>

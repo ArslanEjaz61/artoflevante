@@ -1572,7 +1572,7 @@ export default function OutletTab({
 
                                 <div className="pt-2.5 border-t border-[#EAE3DC] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                                   <span className="text-[11px] text-[#7A6E67] font-mono">
-                                    {reward.expiresAt ? `Valid till ${new Date(reward.expiresAt).toLocaleDateString()}` : "No expiry date"}
+                                    {reward.expiresAt ? `Valid till ${new Date(reward.expiresAt).toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" })}` : "No expiry date"}
                                   </span>
 
                                   <button
@@ -1844,7 +1844,7 @@ export default function OutletTab({
                             {isDiscount ? (adminConfirmingReward.isPercent ? `${adminConfirmingReward.value}% OFF` : `${outletLoyaltyRules.currency} ${adminConfirmingReward.value} OFF`) : "COMPLIMENTARY GIFT"}
                           </span>
                           <span className="font-mono text-[11px] text-[#7A6E67]">
-                            {adminConfirmingReward.expiresAt ? `Exp: ${new Date(adminConfirmingReward.expiresAt).toLocaleDateString()}` : "No expiry"}
+                            {adminConfirmingReward.expiresAt ? `Exp: ${new Date(adminConfirmingReward.expiresAt).toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" })}` : "No expiry"}
                           </span>
                         </div>
 

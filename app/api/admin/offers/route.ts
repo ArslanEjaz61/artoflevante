@@ -183,7 +183,7 @@ export async function POST(req: NextRequest) {
           <div style="background: #FAF7F4; border: 1px solid #EAE3DC; border-radius: 12px; padding: 14px 16px; margin-bottom: 20px;">
             <div style="font-size: 11px; color: #7A6E67; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;">OFFER DETAILS &amp; VALIDITY</div>
             <div style="font-size: 13px; color: #1E1815; font-weight: 700;">
-              📅 Valid ${start ? `from ${start.toLocaleDateString()}` : "immediately"} ${end ? `until ${end.toLocaleDateString()}` : "for a limited time"}
+              📅 Valid ${start ? `from ${start.toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" })}` : "immediately"} ${end ? `until ${end.toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" })}` : "for a limited time"}
             </div>
             <div style="font-size: 12px; color: #5C504A; margin-top: 4px;">
               📍 Applicable across Levante UAE branch locations (Dine In &amp; Takeaway)

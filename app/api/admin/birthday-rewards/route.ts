@@ -266,14 +266,14 @@ export async function POST(req: NextRequest) {
               .replace(/{points_balance}/g, String(cust.pointsBalance || 0))
               .replace(/{reward_name}/g, activeBirthdayReward.name || "Special Birthday Gift")
               .replace(/{reward_description}/g, activeBirthdayReward.description || "")
-              .replace(/{expiry_date}/g, expiryDate.toLocaleDateString());
+              .replace(/{expiry_date}/g, expiryDate.toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" }));
 
             emailHtml = defaultBdayTpl.content
               .replace(/{customer_name}/g, cust.name || "Valued Member")
               .replace(/{points_balance}/g, String(cust.pointsBalance || 0))
               .replace(/{reward_name}/g, activeBirthdayReward.name || "Special Birthday Gift")
               .replace(/{reward_description}/g, activeBirthdayReward.description || "")
-              .replace(/{expiry_date}/g, expiryDate.toLocaleDateString());
+              .replace(/{expiry_date}/g, expiryDate.toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" }));
           } else {
             emailHtml = `
               <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #FAF7F4; padding: 24px; border-radius: 16px; border: 1px solid #EAE3DC;">
@@ -287,7 +287,7 @@ export async function POST(req: NextRequest) {
                     <div style="font-size: 12px; color: #9E690B; font-weight: bold; text-transform: uppercase; letter-spacing: 1px;">YOUR BIRTHDAY GIFT VOUCHER</div>
                     <div style="font-size: 18px; color: #0E331E; font-weight: 900; margin: 6px 0;">${activeBirthdayReward.name}</div>
                     <p style="font-size: 13px; color: #5C504A; margin: 4px 0 0 0;">${activeBirthdayReward.description}</p>
-                    <div style="margin-top: 10px; font-size: 11px; color: #7A6E67;">Valid until: <strong>${expiryDate.toLocaleDateString()}</strong></div>
+                    <div style="margin-top: 10px; font-size: 11px; color: #7A6E67;">Valid until: <strong>${expiryDate.toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" })}</strong></div>
                   </div>
                   <p style="font-size: 13px; color: #5C504A; margin-bottom: 0;">Show your digital QR card or phone number at the Levante boutique to redeem your birthday treat!</p>
                 </div>

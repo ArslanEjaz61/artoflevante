@@ -4,6 +4,7 @@ import { normalizeMobile, isValidEmail, DEFAULT_COUNTRY } from "@/lib/mobile";
 import { hashSecret, randomOtp } from "@/lib/crypto";
 import { sendOtp, isDevDelivery } from "@/lib/sms";
 import { sendOtpEmail } from "@/lib/email";
+import { parseFlexibleDate } from "@/lib/format-date";
 
 // Helper for security rate limiting: max 3 requests in a 10-minute sliding window
 async function checkRateLimit(identifier: string) {
@@ -199,7 +200,7 @@ export async function POST(req: NextRequest) {
       expiresAt: new Date(Date.now() + ttl * 1000),
       pendingName: purpose === "register" ? String(name).trim() : null,
       pendingEmail: purpose === "register" && email ? String(email).trim().toLowerCase() : null,
-      pendingBirthday: purpose === "register" && birthday ? new Date(birthday) : null,
+      pendingBirthday: purpose === "register" && birthday ? parseFlexibleDate(birthday) : null,
       pendingBranchId: purpose === "register" ? branchId : null,
     },
   });

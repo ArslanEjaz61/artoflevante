@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { getCustomerId } from "@/lib/session";
 import { normalizeMobile, isValidEmail, DEFAULT_COUNTRY } from "@/lib/mobile";
+import { parseFlexibleDate } from "@/lib/format-date";
 
 export async function PATCH(req: NextRequest) {
   try {
@@ -92,7 +93,8 @@ export async function PATCH(req: NextRequest) {
     // 4. Update Birthday (Surprise gifts - locked once set)
     if (birthday !== undefined) {
       if (currentCust.birthday) {
-        const requestedDate = birthday ? new Date(birthday).toISOString().slice(0, 10) : "";
+        const parsedReq = birthday ? parseFlexibleDate(birthday) : null;
+        const requestedDate = parsedReq ? parsedReq.toISOString().slice(0, 10) : "";
         const existingDate = currentCust.birthday.toISOString().slice(0, 10);
         if (requestedDate !== existingDate) {
           return NextResponse.json(
@@ -105,9 +107,9 @@ export async function PATCH(req: NextRequest) {
       if (!birthday || String(birthday).trim() === "") {
         data.birthday = null;
       } else {
-        const parsed = new Date(birthday);
-        if (Number.isNaN(parsed.getTime())) {
-          return NextResponse.json({ error: "Please enter a valid date of birth." }, { status: 400 });
+        const parsed = parseFlexibleDate(birthday);
+        if (!parsed) {
+          return NextResponse.json({ error: "Please enter a valid date of birth (DD/MM/YYYY)." }, { status: 400 });
         }
         if (parsed > new Date()) {
           return NextResponse.json({ error: "Date of birth cannot be in the future." }, { status: 400 });

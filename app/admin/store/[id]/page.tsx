@@ -48,7 +48,7 @@ function formatRelativeTime(iso?: string | null): string {
   if (h < 24) return `${h}h ago`;
   const d = Math.floor(h / 24);
   if (d < 30) return `${d}d ago`;
-  return new Date(iso).toLocaleDateString();
+  return new Date(iso).toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" });
 }
 
 function formatMoney(cur: string, n: number): string {
@@ -1243,8 +1243,8 @@ export default function StoreCrmPage() {
                       <div className="pt-2 border-t border-[#EAE3DC] text-[11px] text-[#7A6E67] font-medium flex items-center justify-between">
                         <span>Validity:</span>
                         <span className="font-bold text-[#1E1815]">
-                          {o.startsAt ? new Date(o.startsAt).toLocaleDateString() : "Now"} –{" "}
-                          {o.endsAt ? new Date(o.endsAt).toLocaleDateString() : "Ongoing"}
+                          {o.startsAt ? new Date(o.startsAt).toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" }) : "Now"} –{" "}
+                          {o.endsAt ? new Date(o.endsAt).toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" }) : "Ongoing"}
                         </span>
                       </div>
                     )}
@@ -1284,7 +1284,7 @@ export default function StoreCrmPage() {
                   <div className="text-xs text-[#7A6E67] flex flex-wrap items-center gap-x-3 gap-y-0.5 mt-0.5 font-medium">
                     <span className="font-mono">{custDetail.mobile}</span>
                     {custDetail.email && <span>• {custDetail.email}</span>}
-                    <span>• Registered: {new Date(custDetail.createdAt).toLocaleDateString()}</span>
+                    <span>• Registered: {new Date(custDetail.createdAt).toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" })}</span>
                   </div>
                 </div>
               </div>
@@ -1446,7 +1446,7 @@ export default function StoreCrmPage() {
                           <div className="flex justify-between py-1">
                             <span className="text-[#7A6E67]">Birthday:</span>
                             <span className="font-bold text-[#1E1815]">
-                              {custDetail.birthday ? new Date(custDetail.birthday).toLocaleDateString() : "—"}
+                              {custDetail.birthday ? new Date(custDetail.birthday).toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" }) : "—"}
                             </span>
                           </div>
                         </div>
@@ -1463,7 +1463,7 @@ export default function StoreCrmPage() {
                           <div className="flex justify-between py-1 border-b border-[#EAE3DC]/60">
                             <span className="text-[#7A6E67]">Member Since:</span>
                             <span className="font-medium text-[#1E1815]">
-                              {new Date(custDetail.createdAt).toLocaleDateString()}
+                              {new Date(custDetail.createdAt).toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" })}
                             </span>
                           </div>
                           <div className="flex justify-between py-1 border-b border-[#EAE3DC]/60">
@@ -1539,7 +1539,7 @@ export default function StoreCrmPage() {
                               <div>
                                 <div className="font-bold text-[#1E1815]">{r.name}</div>
                                 <div className="text-[11px] text-[#7A6E67] mt-0.5">
-                                  Issued: {new Date(r.issuedAt).toLocaleDateString()}
+                                  Issued: {new Date(r.issuedAt).toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" })}
                                 </div>
                               </div>
                             </div>

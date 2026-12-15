@@ -197,7 +197,7 @@ export default function StaffTab({
                                 <div>
                                   <div className="font-extrabold text-xs text-[#1E1815]">{s.name}</div>
                                   <div className="text-[10px] text-[#7A6E67]">
-                                    Joined {new Date(s.createdAt).toLocaleDateString()}
+                                    Joined {new Date(s.createdAt).toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" })}
                                   </div>
                                 </div>
                               </div>

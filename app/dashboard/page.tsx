@@ -46,6 +46,7 @@ import WalletCardPreview from "@/components/customer/WalletCardPreview";
 import "./customer-dashboard.css";
 import { CountryCodePicker } from "@/components/CountryCodePicker";
 import { COUNTRIES, DEFAULT_COUNTRY } from "@/lib/mobile";
+import { dmyToIsoDate, formatDateDMY, formatDmyInput, isoToDmyInput } from "@/lib/format-date";
 
 function formatRelativeTime(iso?: string | null): string {
   if (!iso) return "—";
@@ -56,7 +57,7 @@ function formatRelativeTime(iso?: string | null): string {
   if (h < 24) return `${h}h ago`;
   const d = Math.floor(h / 24);
   if (d < 30) return `${d}d ago`;
-  return new Date(iso).toLocaleDateString();
+  return formatDateDMY(iso);
 }
 
 /** Apple / Google Wallet buttons are hidden for now; set to true to show them again. */
@@ -508,7 +509,7 @@ export default function CustomerDashboardPage() {
       mobile: num,
       countryCode: cc,
       email: data.customer.email || "",
-      birthday: data.customer.birthday ? String(data.customer.birthday).slice(0, 10) : "",
+      birthday: isoToDmyInput(data.customer.birthday),
     });
     setProfileMsg(null);
     setEditing(true);
@@ -519,6 +520,17 @@ export default function CustomerDashboardPage() {
     setProfileBusy(true);
     setProfileMsg(null);
     try {
+      let birthdayIso: string | null = null;
+      if (profile.birthday.trim()) {
+        const parsedBday = dmyToIsoDate(profile.birthday);
+        if (!parsedBday.ok) {
+          setProfileMsg({ type: "err", text: parsedBday.error });
+          setProfileBusy(false);
+          return;
+        }
+        birthdayIso = parsedBday.iso;
+      }
+
       const r = await fetch("/api/profile", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
@@ -527,7 +539,7 @@ export default function CustomerDashboardPage() {
           mobile: profile.mobile.trim(),
           countryCode: profile.countryCode,
           email: profile.email.trim(),
-          birthday: profile.birthday || null,
+          birthday: birthdayIso,
         }),
       });
       const d = await r.json();
@@ -864,7 +876,7 @@ export default function CustomerDashboardPage() {
         </div>
 
         <div className="cd-recent">
-          <div className="cd-recent-title">Recent visits and reciepts:</div>
+          <div className="cd-recent-title">Recent visits and receipts:</div>
 
           {filteredTransactions && filteredTransactions.length > 0 ? (
             <div
@@ -1133,10 +1145,16 @@ export default function CustomerDashboardPage() {
                     <span className="text-[#7A6E67] shrink-0">Email Address</span>
                     <span className="font-bold text-[#1E1815] text-right break-all">{customer.email || "Not set"}</span>
                   </div>
+                  <div className="flex justify-between gap-2 py-1 border-b border-[#EAE3DC]/60">
+                    <span className="text-[#7A6E67] shrink-0">Birthday</span>
+                    <span className="font-bold text-[#1E1815] text-right">
+                      {customer.birthday ? formatDateDMY(customer.birthday, { utc: true }) : "Not set"}
+                    </span>
+                  </div>
                   <div className="flex justify-between gap-2 py-1">
                     <span className="text-[#7A6E67] shrink-0">Member Since</span>
                     <span className="font-bold text-[#1E1815] text-right">
-                      {new Date(customer.memberSince || customer.createdAt).toLocaleDateString()}
+                      {formatDateDMY(customer.memberSince || customer.createdAt)}
                     </span>
                   </div>
                 </div>
@@ -1219,12 +1237,15 @@ export default function CustomerDashboardPage() {
                   </p>
                 </div>
                 <div>
-                  <label className="block text-[10px] font-extrabold uppercase text-[#7A6E67] mb-1">Birthday</label>
+                  <label className="block text-[10px] font-extrabold uppercase text-[#7A6E67] mb-1">Birthday (DD/MM/YYYY)</label>
                   <input
-                    type="date"
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={10}
+                    placeholder="DD/MM/YYYY"
                     value={profile.birthday}
-                    onChange={(e) => setProfile({ ...profile, birthday: e.target.value })}
-                    className="w-full px-3 py-2 text-xs bg-[#FAF7F4] border border-[#EAE3DC] rounded-xl text-[#1E1815] focus:outline-none focus:border-[#0E331E]"
+                    onChange={(e) => setProfile({ ...profile, birthday: formatDmyInput(e.target.value) })}
+                    className="w-full px-3 py-2 text-xs bg-[#FAF7F4] border border-[#EAE3DC] rounded-xl text-[#1E1815] font-mono focus:outline-none focus:border-[#0E331E]"
                   />
                 </div>
                 <div className="flex gap-2 pt-2">
@@ -1579,7 +1600,7 @@ export default function CustomerDashboardPage() {
 
               {popupOffer.endsAt && (
                 <div className="text-[11px] font-semibold text-[#0E331E] bg-[#FAF7F4] py-1.5 px-3 rounded-xl border border-[#EAE3DC] inline-block">
-                  ⏳ Valid until {new Date(popupOffer.endsAt).toLocaleDateString()}
+                  ⏳ Valid until {formatDateDMY(popupOffer.endsAt)}
                 </div>
               )}
 
@@ -1692,7 +1713,7 @@ export default function CustomerDashboardPage() {
                         {offer.endsAt && (
                           <div className="text-[10px] font-bold text-[#0E331E] flex items-center gap-1 mt-1.5 pt-1 border-t border-[#EAE3DC]/60">
                             <Clock className="w-3 h-3 text-[#C68A1E] shrink-0" />
-                            <span>Valid until {new Date(offer.endsAt).toLocaleDateString()}</span>
+                            <span>Valid until {formatDateDMY(offer.endsAt)}</span>
                           </div>
                         )}
                       </div>

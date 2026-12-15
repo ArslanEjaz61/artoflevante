@@ -67,7 +67,7 @@ function buildPassJson(card: WalletCardData, signer: ApplePassSigner, origin: st
     teamIdentifier: signer.teamIdentifier,
     organizationName: "Levante",
     description: "Levante Loyalty Stamp Card",
-    // Matches the wallet-card mockup: LEVANTE wordmark (logo.png), stamps strip, Full Name / Cupon / Points, QR.
+    // Matches the wallet-card mockup: LEVANTE wordmark (logo.png), stamps strip, Full Name / Coupon / Points, QR.
     foregroundColor: "rgb(26, 26, 26)",
     backgroundColor: "rgb(255, 255, 255)",
     labelColor: "rgb(26, 26, 26)",
@@ -83,7 +83,7 @@ function buildPassJson(card: WalletCardData, signer: ApplePassSigner, origin: st
         { key: "member", label: "Full Name", value: card.name },
         {
           key: "coupon",
-          label: "Cupon",
+          label: "Coupon",
           value: card.coupon,
           textAlignment: "PKTextAlignmentRight",
           changeMessage: "Coupons: %@",
