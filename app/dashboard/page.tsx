@@ -679,14 +679,14 @@ export default function CustomerDashboardPage() {
       {/* fixed background artwork (./customer-dashboard.css .cd-bg) */}
       <div className="cd-bg" aria-hidden="true" />
 
-      {/* 1. HEADER: roundel + "Loyality Reward Path" (sizes: ./customer-dashboard.css) */}
+      {/* 1. HEADER: roundel + "Loyalty Reward Path" (sizes: ./customer-dashboard.css) */}
       <header className="cd-header">
         <div className="cd-header-brand">
           <div className="cd-logo">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/bc-roundel.png" alt="Levante" />
           </div>
-          <h1 className="cd-title">Loyality Reward Path</h1>
+          <h1 className="cd-title">Loyalty Reward Path</h1>
         </div>
         <div className="cd-header-actions">
           <button
@@ -838,9 +838,9 @@ export default function CustomerDashboardPage() {
         </svg>
       </div>
 
-      {/* 7. LOYALITY POINTS & REWARDS */}
+      {/* 7. LOYALTY POINTS & REWARDS */}
       <div className="cd-panel">
-        <div className="cd-panel-title">LOYALITY POINTS &amp; REWARDS</div>
+        <div className="cd-panel-title">LOYALTY POINTS &amp; REWARDS</div>
 
         <div className="cd-filters">
           {(

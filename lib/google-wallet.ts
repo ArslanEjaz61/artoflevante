@@ -125,7 +125,7 @@ function buildObject(issuerId: string, origin: string, card: WalletCardData) {
     textModulesData: [
       { id: "tm_name", header: "Full Name", body: card.name },
       { id: "tm_coupon", header: "Cupon", body: card.coupon },
-      { id: "tm_points", header: "Loyality Points", body: String(card.points) },
+      { id: "tm_points", header: "Loyalty Points", body: String(card.points) },
       { id: "tm_branch", header: "Preferred Outlet", body: card.branch },
     ],
     hexBackgroundColor: "#FFFFFF",

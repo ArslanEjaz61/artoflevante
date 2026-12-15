@@ -90,7 +90,7 @@ function buildPassJson(card: WalletCardData, signer: ApplePassSigner, origin: st
         },
         {
           key: "points",
-          label: "Loyality Points",
+          label: "Loyalty Points",
           value: card.points,
           textAlignment: "PKTextAlignmentRight",
           changeMessage: "Loyalty points: %@",
