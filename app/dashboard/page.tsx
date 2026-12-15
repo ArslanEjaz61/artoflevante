@@ -46,7 +46,8 @@ import WalletCardPreview from "@/components/customer/WalletCardPreview";
 import "./customer-dashboard.css";
 import { CountryCodePicker } from "@/components/CountryCodePicker";
 import { COUNTRIES, DEFAULT_COUNTRY } from "@/lib/mobile";
-import { dmyToIsoDate, formatDateDMY, formatDmyInput, isoToDmyInput } from "@/lib/format-date";
+import { dmyToIsoDate, formatDateDMY, isoToDmyInput } from "@/lib/format-date";
+import { DmyDatePicker } from "@/components/DmyDatePicker";
 
 function formatRelativeTime(iso?: string | null): string {
   if (!iso) return "—";
@@ -1238,14 +1239,11 @@ export default function CustomerDashboardPage() {
                 </div>
                 <div>
                   <label className="block text-[10px] font-extrabold uppercase text-[#7A6E67] mb-1">Birthday (DD/MM/YYYY)</label>
-                  <input
-                    type="text"
-                    inputMode="numeric"
-                    maxLength={10}
-                    placeholder="DD/MM/YYYY"
+                  <DmyDatePicker
                     value={profile.birthday}
-                    onChange={(e) => setProfile({ ...profile, birthday: formatDmyInput(e.target.value) })}
-                    className="w-full px-3 py-2 text-xs bg-[#FAF7F4] border border-[#EAE3DC] rounded-xl text-[#1E1815] font-mono focus:outline-none focus:border-[#0E331E]"
+                    onChange={(val) => setProfile({ ...profile, birthday: val })}
+                    dropUp
+                    className="w-full pl-3 pr-10 py-2 text-xs bg-[#FAF7F4] border border-[#EAE3DC] rounded-xl text-[#1E1815] font-mono focus:outline-none focus:border-[#0E331E]"
                   />
                 </div>
                 <div className="flex gap-2 pt-2">

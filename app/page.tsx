@@ -3,7 +3,8 @@
 import React, { useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { COUNTRIES, DEFAULT_COUNTRY, detectUserCountrySync, detectUserCountry } from "@/lib/mobile";
-import { dmyToIsoDate, formatDmyInput } from "@/lib/format-date";
+import { dmyToIsoDate } from "@/lib/format-date";
+import { DmyDatePicker } from "@/components/DmyDatePicker";
 import {
   Sparkles,
   ArrowRight,
@@ -669,14 +670,10 @@ export function CustomerPortalContent({ showCrmHeader = false }: { showCrmHeader
                   <label className="block text-[10px] font-extrabold uppercase text-[#7A6E67] mb-1">
                     Birthday (DD/MM/YYYY — for birthday surprises)
                   </label>
-                  <input
-                    type="text"
-                    inputMode="numeric"
-                    maxLength={10}
-                    placeholder="DD/MM/YYYY"
+                  <DmyDatePicker
                     value={f.birthday}
-                    onChange={(e) => setF({ ...f, birthday: formatDmyInput(e.target.value) })}
-                    className="w-full px-3.5 py-2.5 text-xs bg-[#FAF7F4] border border-[#EAE3DC] rounded-xl text-[#1E1815] font-mono focus:outline-none focus:border-[#0E331E]"
+                    onChange={(val) => setF({ ...f, birthday: val })}
+                    className="w-full pl-3.5 pr-10 py-2.5 text-xs bg-[#FAF7F4] border border-[#EAE3DC] rounded-xl text-[#1E1815] font-mono focus:outline-none focus:border-[#0E331E]"
                   />
                 </div>
 
